@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расстановка · Новогодний вальс 2026</title>
+<style>
+  :root {
+    --bg: #0b0d13;
+    --panel-l: #0f1626;
+    --panel-r: #1a1221;
+    --text: #e9ebf3;
+    --muted: #8e93a8;
+    --line: #272b3a;
+    --accent: #f3c76a;
+    --btn: #1b1f2c;
+    --btn-hover: #252a3b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    display: grid; grid-template-rows: auto auto auto 1fr auto; min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { text-align: center; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: clamp(1.35rem, 2.6vw, 2.05rem); font-weight: 650; letter-spacing: .01em; }
+  .subtitle { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+
+  main { display: grid; grid-template-columns: 1fr 1px 1fr; min-height: 0; }
+  .divider { background: linear-gradient(to bottom, transparent, #3a4058 12%, #3a4058 88%, transparent); }
+
+  .half { display: flex; flex-direction: column; min-height: 0; min-width: 0; padding: 12px 16px 14px; }
+  .half.left  { background: var(--panel-l); }
+  .half.right { background: var(--panel-r); }
+  .half h2 { text-align: center; font-size: clamp(1.1rem, 1.7vw, 1.4rem); font-weight: 600; }
+  .half h2 .dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; margin-right: .45em; vertical-align: .08em; }
+  .left h2 .dot  { background: #6fa0ff; }
+  .right h2 .dot { background: #c98bff; }
+
+  .stage { flex: 1; position: relative; min-height: 300px; margin: 6px 0; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .info { text-align: center; min-height: 5.4em; }
+  .counter { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .counter b { font-size: 1.3rem; color: #fff; }
+  .counter .sep { color: var(--muted); margin: 0 .4em; }
+  .figure-line { font-size: 1rem; margin-top: 3px; color: var(--accent); font-weight: 600; }
+  .desc { color: var(--muted); font-size: .92rem; line-height: 1.4; max-width: 56ch; margin: 3px auto 0; }
+
+  .story { display: grid; grid-template-columns: repeat(11, minmax(60px, 1fr)); gap: 6px; margin-top: 10px; overflow-x: auto; }
+  .story.v5 { grid-template-columns: repeat(5, minmax(64px, 140px)); justify-content: center; }
+  #stageArea { display: flex; min-height: 0; }
+  #stageArea .half { flex: 1; }
+  .half.n15 { background: #0f1626; } .half.n14 { background: #1a1221; } .half.n13 { background: #0e1d1f; }
+  .n15 h2 .dot { background: #6fa0ff; } .n14 h2 .dot { background: #c98bff; } .n13 h2 .dot { background: #5fd6c4; }
+  .half h2 small { font-weight: 500; color: var(--muted); font-size: .8em; }
+  .views { display: flex; justify-content: center; padding: 10px 16px 2px; background: var(--bg); }
+  .views button { padding: 7px 16px; }
+  [hidden] { display: none !important; }
+  .tabs { display: flex; justify-content: center; gap: 6px; padding: 8px 16px 0; border-bottom: 1px solid var(--line); background: #0e1018; }
+  .tab { border-radius: 9px 9px 0 0; border-bottom-color: transparent; padding: 8px 18px; font-size: 1rem; color: var(--muted); }
+  .tab[aria-selected="true"] { background: #2b3350; border-color: #55638f; border-bottom-color: transparent; color: #fff; }
+  .card {
+    background: rgba(255,255,255,.03); border: 1px solid #2a2f42; border-radius: 9px;
+    padding: 4px 4px 5px; cursor: pointer; text-align: center; position: relative;
+    transition: border-color .15s, background .15s; font: inherit; color: inherit;
+  }
+  .card:hover { background: rgba(255,255,255,.06); }
+  .card.active { border-color: var(--accent); background: rgba(243,199,106,.07); }
+  .card canvas { width: 100%; height: 76px; display: block; }
+  .card .cap { font-size: .74rem; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+  .card.active .cap { color: var(--text); }
+  .card .bar { position: absolute; left: 6px; right: 6px; bottom: 2px; height: 2px; background: transparent; border-radius: 2px; overflow: hidden; }
+  .card .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 10px 18px; padding: 10px 16px; border-top: 1px solid var(--line); background: #0e1018;
+  }
+  .group { display: flex; align-items: center; gap: 6px; }
+  .group-label { color: var(--muted); font-size: .9rem; margin-right: 2px; }
+  button {
+    font: inherit; font-size: .95rem; color: var(--text); background: var(--btn);
+    border: 1px solid #2e3346; border-radius: 8px; padding: 7px 13px; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  button:hover { background: var(--btn-hover); }
+  button:focus-visible, input:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.primary { min-width: 96px; border-color: #3d4766; }
+  .seg button { border-radius: 0; margin-left: -1px; padding: 7px 12px; }
+  .seg button:first-of-type { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-of-type { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: #2b3350; border-color: #55638f; color: #fff; }
+  label.toggle { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: .95rem; user-select: none; }
+  label.toggle input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+
+  .beats { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .beat {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid #343a50; color: var(--muted); font-weight: 600; font-size: .95rem;
+    transition: background .08s, color .08s, transform .08s;
+  }
+  .beat.on { background: var(--accent); color: #1a1408; border-color: var(--accent); }
+  .beat.on.accent { transform: scale(1.12); }
+  .measure { color: var(--muted); font-size: .9rem; min-width: 7.5em; }
+
+  @media (max-width: 820px) {
+    body { display: block; }
+    main { grid-template-columns: 1fr; grid-template-rows: auto 1px auto; min-height: auto; }
+    .divider { background: linear-gradient(to right, transparent, #3a4058 15%, #3a4058 85%, transparent); height: 1px; }
+    .stage { flex: none; aspect-ratio: 1 / 1; min-height: 0; }
+    .story { grid-template-columns: repeat(11, 84px); }
+    .story.v5 { grid-template-columns: repeat(5, 84px); }
+    .controls { position: sticky; bottom: 0; z-index: 2; }
+  }
+
+  /* ===================== lace theme ===================== */
+  :root {
+    --blush: #ffeaef; --baby: #ff99c1; --rose: #fe5b9e; --berry: #8a2f55; --wine: #6e1a3f;
+    --bg: #ffeaef; --text: #6e1a3f; --muted: #b0607f; --line: #ffc4da; --accent: #fe5b9e;
+    --btn: #ffffff; --btn-hover: #fff4f7;
+    --serif: "Cormorant Garamond", "Playfair Display", "Bodoni 72", Didot, "Times New Roman", Georgia, serif;
+    --lace: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><path d='M0 80 L80 0 L160 80 L80 160 Z' fill='none' stroke='%23ff99c1' stroke-width='.7' stroke-opacity='.45' stroke-dasharray='2 3'/><circle cx='80' cy='80' r='23' fill='none' stroke='%23ff99c1' stroke-opacity='.5' stroke-width='1.2' stroke-dasharray='1 3' stroke-linecap='round'/><path d='M80.0 80.0 L80.0 64.0 M80.0 72.0 L76.7 68.1 M80.0 72.0 L83.3 68.1 M80.0 68.0 L77.7 65.3 M80.0 68.0 L82.3 65.3 M80.0 80.0 L93.9 72.0 M86.9 76.0 L88.7 71.2 M86.9 76.0 L92.0 76.9 M90.4 74.0 L91.6 70.7 M90.4 74.0 L93.9 74.6 M80.0 80.0 L93.9 88.0 M86.9 84.0 L92.0 83.1 M86.9 84.0 L88.7 88.8 M90.4 86.0 L93.9 85.4 M90.4 86.0 L91.6 89.3 M80.0 80.0 L80.0 96.0 M80.0 88.0 L83.3 91.9 M80.0 88.0 L76.7 91.9 M80.0 92.0 L82.3 94.7 M80.0 92.0 L77.7 94.7 M80.0 80.0 L66.1 88.0 M73.1 84.0 L71.3 88.8 M73.1 84.0 L68.0 83.1 M69.6 86.0 L68.4 89.3 M69.6 86.0 L66.1 85.4 M80.0 80.0 L66.1 72.0 M73.1 76.0 L68.0 76.9 M73.1 76.0 L71.3 71.2 M69.6 74.0 L66.1 74.6 M69.6 74.0 L68.4 70.7' fill='none' stroke='%23ff99c1' stroke-width='0.9' stroke-opacity='0.6' stroke-linecap='round'/><path d='M0.0 0.0 L0.0 -11.0 M0.0 -5.5 L-2.3 -8.2 M0.0 -5.5 L2.3 -8.2 M0.0 -8.2 L-1.6 -10.1 M0.0 -8.2 L1.6 -10.1 M0.0 0.0 L9.5 -5.5 M4.8 -2.7 L6.0 -6.1 M4.8 -2.7 L8.2 -2.1 M7.1 -4.1 L8.0 -6.4 M7.1 -4.1 L9.5 -3.7 M0.0 0.0 L9.5 5.5 M4.8 2.7 L8.2 2.1 M4.8 2.7 L6.0 6.1 M7.1 4.1 L9.5 3.7 M7.1 4.1 L8.0 6.4 M0.0 0.0 L0.0 11.0 M0.0 5.5 L2.3 8.2 M0.0 5.5 L-2.3 8.2 M0.0 8.2 L1.6 10.1 M0.0 8.2 L-1.6 10.1 M0.0 0.0 L-9.5 5.5 M-4.8 2.7 L-6.0 6.1 M-4.8 2.7 L-8.2 2.1 M-7.1 4.1 L-8.0 6.4 M-7.1 4.1 L-9.5 3.7 M0.0 0.0 L-9.5 -5.5 M-4.8 -2.8 L-8.2 -2.1 M-4.8 -2.8 L-6.0 -6.1 M-7.1 -4.1 L-9.5 -3.7 M-7.1 -4.1 L-8.0 -6.4' fill='none' stroke='%238ccdf2' stroke-width='0.8' stroke-opacity='0.7' stroke-linecap='round'/><path d='M0.0 160.0 L0.0 149.0 M0.0 154.5 L-2.3 151.8 M0.0 154.5 L2.3 151.8 M0.0 151.8 L-1.6 149.9 M0.0 151.8 L1.6 149.9 M0.0 160.0 L9.5 154.5 M4.8 157.2 L6.0 153.9 M4.8 157.2 L8.2 157.9 M7.1 155.9 L8.0 153.6 M7.1 155.9 L9.5 156.3 M0.0 160.0 L9.5 165.5 M4.8 162.8 L8.2 162.1 M4.8 162.8 L6.0 166.1 M7.1 164.1 L9.5 163.7 M7.1 164.1 L8.0 166.4 M0.0 160.0 L0.0 171.0 M0.0 165.5 L2.3 168.2 M0.0 165.5 L-2.3 168.2 M0.0 168.2 L1.6 170.1 M0.0 168.2 L-1.6 170.1 M0.0 160.0 L-9.5 165.5 M-4.8 162.8 L-6.0 166.1 M-4.8 162.8 L-8.2 162.1 M-7.1 164.1 L-8.0 166.4 M-7.1 164.1 L-9.5 163.7 M0.0 160.0 L-9.5 154.5 M-4.8 157.2 L-8.2 157.9 M-4.8 157.2 L-6.0 153.9 M-7.1 155.9 L-9.5 156.3 M-7.1 155.9 L-8.0 153.6' fill='none' stroke='%238ccdf2' stroke-width='0.8' stroke-opacity='0.7' stroke-linecap='round'/><path d='M160.0 0.0 L160.0 -11.0 M160.0 -5.5 L157.7 -8.2 M160.0 -5.5 L162.3 -8.2 M160.0 -8.2 L158.4 -10.1 M160.0 -8.2 L161.6 -10.1 M160.0 0.0 L169.5 -5.5 M164.8 -2.7 L166.0 -6.1 M164.8 -2.7 L168.2 -2.1 M167.1 -4.1 L168.0 -6.4 M167.1 -4.1 L169.5 -3.7 M160.0 0.0 L169.5 5.5 M164.8 2.7 L168.2 2.1 M164.8 2.7 L166.0 6.1 M167.1 4.1 L169.5 3.7 M167.1 4.1 L168.0 6.4 M160.0 0.0 L160.0 11.0 M160.0 5.5 L162.3 8.2 M160.0 5.5 L157.7 8.2 M160.0 8.2 L161.6 10.1 M160.0 8.2 L158.4 10.1 M160.0 0.0 L150.5 5.5 M155.2 2.7 L154.0 6.1 M155.2 2.7 L151.8 2.1 M152.9 4.1 L152.0 6.4 M152.9 4.1 L150.5 3.7 M160.0 0.0 L150.5 -5.5 M155.2 -2.8 L151.8 -2.1 M155.2 -2.8 L154.0 -6.1 M152.9 -4.1 L150.5 -3.7 M152.9 -4.1 L152.0 -6.4' fill='none' stroke='%238ccdf2' stroke-width='0.8' stroke-opacity='0.7' stroke-linecap='round'/><path d='M160.0 160.0 L160.0 149.0 M160.0 154.5 L157.7 151.8 M160.0 154.5 L162.3 151.8 M160.0 151.8 L158.4 149.9 M160.0 151.8 L161.6 149.9 M160.0 160.0 L169.5 154.5 M164.8 157.2 L166.0 153.9 M164.8 157.2 L168.2 157.9 M167.1 155.9 L168.0 153.6 M167.1 155.9 L169.5 156.3 M160.0 160.0 L169.5 165.5 M164.8 162.8 L168.2 162.1 M164.8 162.8 L166.0 166.1 M167.1 164.1 L169.5 163.7 M167.1 164.1 L168.0 166.4 M160.0 160.0 L160.0 171.0 M160.0 165.5 L162.3 168.2 M160.0 165.5 L157.7 168.2 M160.0 168.2 L161.6 170.1 M160.0 168.2 L158.4 170.1 M160.0 160.0 L150.5 165.5 M155.2 162.8 L154.0 166.1 M155.2 162.8 L151.8 162.1 M152.9 164.1 L152.0 166.4 M152.9 164.1 L150.5 163.7 M160.0 160.0 L150.5 154.5 M155.2 157.2 L151.8 157.9 M155.2 157.2 L154.0 153.9 M152.9 155.9 L150.5 156.3 M152.9 155.9 L152.0 153.6' fill='none' stroke='%238ccdf2' stroke-width='0.8' stroke-opacity='0.7' stroke-linecap='round'/><path d='M40.0 40.0 L40.0 35.0 M40.0 37.5 L39.0 36.3 M40.0 37.5 L41.0 36.3 M40.0 36.2 L39.3 35.4 M40.0 36.2 L40.7 35.4 M40.0 40.0 L44.3 37.5 M42.2 38.8 L42.7 37.2 M42.2 38.8 L43.7 39.0 M43.2 38.1 L43.6 37.1 M43.2 38.1 L44.3 38.3 M40.0 40.0 L44.3 42.5 M42.2 41.2 L43.7 41.0 M42.2 41.2 L42.7 42.8 M43.2 41.9 L44.3 41.7 M43.2 41.9 L43.6 42.9 M40.0 40.0 L40.0 45.0 M40.0 42.5 L41.0 43.7 M40.0 42.5 L39.0 43.7 M40.0 43.8 L40.7 44.6 M40.0 43.8 L39.3 44.6 M40.0 40.0 L35.7 42.5 M37.8 41.2 L37.3 42.8 M37.8 41.2 L36.3 41.0 M36.8 41.9 L36.4 42.9 M36.8 41.9 L35.7 41.7 M40.0 40.0 L35.7 37.5 M37.8 38.8 L36.3 39.0 M37.8 38.8 L37.3 37.2 M36.8 38.1 L35.7 38.3 M36.8 38.1 L36.4 37.1' fill='none' stroke='%238ccdf2' stroke-width='0.7' stroke-opacity='0.55' stroke-linecap='round'/><path d='M120.0 120.0 L120.0 115.0 M120.0 117.5 L119.0 116.3 M120.0 117.5 L121.0 116.3 M120.0 116.2 L119.3 115.4 M120.0 116.2 L120.7 115.4 M120.0 120.0 L124.3 117.5 M122.2 118.8 L122.7 117.2 M122.2 118.8 L123.7 119.0 M123.2 118.1 L123.6 117.1 M123.2 118.1 L124.3 118.3 M120.0 120.0 L124.3 122.5 M122.2 121.2 L123.7 121.0 M122.2 121.2 L122.7 122.8 M123.2 121.9 L124.3 121.7 M123.2 121.9 L123.6 122.9 M120.0 120.0 L120.0 125.0 M120.0 122.5 L121.0 123.7 M120.0 122.5 L119.0 123.7 M120.0 123.8 L120.7 124.6 M120.0 123.8 L119.3 124.6 M120.0 120.0 L115.7 122.5 M117.8 121.2 L117.3 122.8 M117.8 121.2 L116.3 121.0 M116.8 121.9 L116.4 122.9 M116.8 121.9 L115.7 121.7 M120.0 120.0 L115.7 117.5 M117.8 118.8 L116.3 119.0 M117.8 118.8 L117.3 117.2 M116.8 118.1 L115.7 118.3 M116.8 118.1 L116.4 117.1' fill='none' stroke='%238ccdf2' stroke-width='0.7' stroke-opacity='0.55' stroke-linecap='round'/><path d='M120.0 40.0 L120.0 35.0 M120.0 37.5 L119.0 36.3 M120.0 37.5 L121.0 36.3 M120.0 36.2 L119.3 35.4 M120.0 36.2 L120.7 35.4 M120.0 40.0 L124.3 37.5 M122.2 38.8 L122.7 37.2 M122.2 38.8 L123.7 39.0 M123.2 38.1 L123.6 37.1 M123.2 38.1 L124.3 38.3 M120.0 40.0 L124.3 42.5 M122.2 41.2 L123.7 41.0 M122.2 41.2 L122.7 42.8 M123.2 41.9 L124.3 41.7 M123.2 41.9 L123.6 42.9 M120.0 40.0 L120.0 45.0 M120.0 42.5 L121.0 43.7 M120.0 42.5 L119.0 43.7 M120.0 43.8 L120.7 44.6 M120.0 43.8 L119.3 44.6 M120.0 40.0 L115.7 42.5 M117.8 41.2 L117.3 42.8 M117.8 41.2 L116.3 41.0 M116.8 41.9 L116.4 42.9 M116.8 41.9 L115.7 41.7 M120.0 40.0 L115.7 37.5 M117.8 38.8 L116.3 39.0 M117.8 38.8 L117.3 37.2 M116.8 38.1 L115.7 38.3 M116.8 38.1 L116.4 37.1' fill='none' stroke='%23ff99c1' stroke-width='0.7' stroke-opacity='0.5' stroke-linecap='round'/><path d='M40.0 120.0 L40.0 115.0 M40.0 117.5 L39.0 116.3 M40.0 117.5 L41.0 116.3 M40.0 116.2 L39.3 115.4 M40.0 116.2 L40.7 115.4 M40.0 120.0 L44.3 117.5 M42.2 118.8 L42.7 117.2 M42.2 118.8 L43.7 119.0 M43.2 118.1 L43.6 117.1 M43.2 118.1 L44.3 118.3 M40.0 120.0 L44.3 122.5 M42.2 121.2 L43.7 121.0 M42.2 121.2 L42.7 122.8 M43.2 121.9 L44.3 121.7 M43.2 121.9 L43.6 122.9 M40.0 120.0 L40.0 125.0 M40.0 122.5 L41.0 123.7 M40.0 122.5 L39.0 123.7 M40.0 123.8 L40.7 124.6 M40.0 123.8 L39.3 124.6 M40.0 120.0 L35.7 122.5 M37.8 121.2 L37.3 122.8 M37.8 121.2 L36.3 121.0 M36.8 121.9 L36.4 122.9 M36.8 121.9 L35.7 121.7 M40.0 120.0 L35.7 117.5 M37.8 118.8 L36.3 119.0 M37.8 118.8 L37.3 117.2 M36.8 118.1 L35.7 118.3 M36.8 118.1 L36.4 117.1' fill='none' stroke='%23ff99c1' stroke-width='0.7' stroke-opacity='0.5' stroke-linecap='round'/><g fill='%238ccdf2' fill-opacity='.6'><circle cx='80' cy='24' r='1'/><circle cx='80' cy='136' r='1'/><circle cx='24' cy='80' r='1'/><circle cx='136' cy='80' r='1'/></g></svg>");
+    --scallop: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'><path d='M0 0 H36 V2 A18 14 0 0 1 0 2 Z' fill='white'/><path d='M36 2 A18 14 0 0 1 0 2' fill='none' stroke='%23ff99c1' stroke-width='1'/><path d='M31 3 A13 9.5 0 0 1 5 3' fill='none' stroke='%238ccdf2' stroke-width='.8' stroke-dasharray='1 2'/><circle cx='18' cy='7.5' r='2.3' fill='none' stroke='%23ff99c1' stroke-width='.9'/><circle cx='18' cy='14' r='.9' fill='%238ccdf2'/><circle cx='9' cy='5' r='.7' fill='%23ff99c1'/><circle cx='27' cy='5' r='.7' fill='%23ff99c1'/></svg>");
+    --flake: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path d='M20.0 20.0 L20.0 3.0 M20.0 11.5 L16.5 7.3 M20.0 11.5 L23.5 7.3 M20.0 7.2 L17.6 4.4 M20.0 7.2 L22.4 4.4 M20.0 20.0 L34.7 11.5 M27.4 15.8 L29.2 10.6 M27.4 15.8 L32.7 16.7 M31.0 13.6 L32.3 10.1 M31.0 13.6 L34.7 14.3 M20.0 20.0 L34.7 28.5 M27.4 24.2 L32.7 23.3 M27.4 24.2 L29.2 29.4 M31.0 26.4 L34.7 25.7 M31.0 26.4 L32.3 29.9 M20.0 20.0 L20.0 37.0 M20.0 28.5 L23.5 32.7 M20.0 28.5 L16.5 32.7 M20.0 32.8 L22.4 35.6 M20.0 32.8 L17.6 35.6 M20.0 20.0 L5.3 28.5 M12.6 24.2 L10.8 29.4 M12.6 24.2 L7.3 23.3 M9.0 26.4 L7.7 29.9 M9.0 26.4 L5.3 25.7 M20.0 20.0 L5.3 11.5 M12.6 15.8 L7.3 16.7 M12.6 15.8 L10.8 10.6 M9.0 13.6 L5.3 14.3 M9.0 13.6 L7.7 10.1' fill='none' stroke='%238ccdf2' stroke-width='1.3' stroke-opacity='1' stroke-linecap='round'/><circle cx='20' cy='20' r='2.2' fill='%23ff99c1'/></svg>");
+    --ice: #8ccdf2; --ice-deep: #35609a; --frost: #eaf6fd;
+  }
+  body {
+    color: var(--text);
+    font-family: "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+    background-color: var(--blush);
+    background-image: var(--lace);
+    background-size: 160px 160px;
+  }
+  header { background: #fff; border-bottom: none; padding: 24px 16px 18px; position: relative; z-index: 2; }
+  header::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px;
+    background: var(--scallop) repeat-x; background-size: 36px 18px;
+  }
+  h1 {
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    font-size: clamp(2rem, 3.6vw, 3rem); color: var(--wine); letter-spacing: .01em; line-height: 1.1;
+  }
+  .subtitle { color: var(--muted); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; margin-top: 8px; line-height: 1.6; }
+
+  button {
+    border-radius: 999px; border: 1px solid var(--baby); background: #fff; color: var(--berry);
+    font-weight: 500; letter-spacing: .02em; box-shadow: none;
+  }
+  button:hover { background: var(--btn-hover); border-color: var(--rose); }
+  button.primary { background: var(--rose); color: #fff; border-color: var(--rose); }
+  .seg button { border-radius: 0; margin-left: -1px; }
+  .seg button:first-of-type { border-radius: 999px 0 0 999px; margin-left: 0; }
+  .seg button:last-of-type { border-radius: 0 999px 999px 0; }
+  .seg button[aria-pressed="true"] { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+  .tabs { background: transparent; border-bottom: none; gap: 10px; padding: 30px 16px 0; }
+  .tab {
+    border-radius: 999px; border: 1px solid var(--baby); background: #fff; color: var(--berry);
+    font-family: var(--serif); font-style: italic; font-size: 1.15rem; padding: 6px 24px;
+  }
+  .tab[aria-selected="true"] { background: var(--rose); color: #fff; border-color: var(--rose); }
+  .views { background: transparent; padding: 12px 16px 4px; }
+  .views button { font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+
+  #stageArea { padding: 26px 22px 30px; }
+  .half.n15, .half.n14, .half.n13 {
+    position: relative; background: #fff; border: 1px solid var(--baby); border-radius: 16px;
+    outline: 1px solid var(--baby); outline-offset: -8px; padding: 18px 22px 20px;
+  }
+  .half::before, .half::after {
+    content: ""; position: absolute; left: 24px; right: 24px; height: 18px;
+    background: var(--scallop) repeat-x; background-size: 36px 18px; pointer-events: none;
+  }
+  .half::before { top: -17px; transform: scaleY(-1); }
+  .half::after { bottom: -17px; }
+  .half h2 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--wine); }
+  .half h2 .dot { display: none; }
+  .half h2 small { font-family: "Helvetica Neue", system-ui, sans-serif; font-style: normal; font-size: .42em; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); vertical-align: .35em; margin-left: .4em; }
+  .counter { color: var(--berry); }
+  .counter b { color: var(--rose); font-weight: 600; }
+  .figure-line { font-family: var(--serif); font-style: italic; font-size: 1.25rem; font-weight: 600; color: var(--rose); margin-top: 4px; }
+  .desc { color: var(--muted); }
+
+  .card { background: #fff; border: 1px solid #ffd3e2; border-radius: 12px; }
+  .card:hover { background: #fff7fa; border-color: var(--baby); }
+  .card.active { border-color: var(--rose); background: #fff7fa; box-shadow: 0 0 0 2px rgba(254,91,158,.12); }
+  .card .cap { color: var(--muted); }
+  .card.active .cap { color: var(--rose); font-weight: 600; }
+  .card .bar i { background: var(--rose); }
+  .story::-webkit-scrollbar { height: 6px; } .story::-webkit-scrollbar-thumb { background: var(--baby); border-radius: 6px; }
+
+  .controls { background: #fff; border-top: none; position: relative; z-index: 2; }
+  .controls::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px;
+    background: var(--scallop) repeat-x; background-size: 36px 18px; transform: scaleY(-1);
+  }
+  .group-label, .measure { color: var(--muted); }
+  label.toggle { color: var(--berry); }
+  label.toggle input { accent-color: var(--rose); }
+  .beat { border: 1px solid var(--baby); color: var(--muted); background: #fff; font-weight: 500; }
+  .beat.on { background: var(--rose); color: #fff; border-color: var(--rose); }
+  button:focus-visible, input:focus-visible, .card:focus-visible { outline: 2px solid var(--baby); outline-offset: 2px; }
+  /* bigger hall: the page scrolls, the control bar stays at the bottom */
+  .stage { flex: none; height: clamp(440px, 68vh, 760px); min-height: 0; }
+  .story { flex: none; padding-bottom: 2px; }
+  .controls { position: sticky; bottom: 0; }
+  body { grid-template-rows: auto auto auto auto auto; }
+  #stageArea, #stageArea .half { min-height: auto; }
+  @media (max-width: 820px) { .stage { height: auto; aspect-ratio: 1 / 1; } }
+  @media (max-width: 820px) {
+    #stageArea { padding: 24px 10px 28px; }
+    .half.n15, .half.n14, .half.n13 { padding: 16px 12px; }
+  }
+
+  /* ---------- winter ---------- */
+  body { background-color: #ffeaef; background-image: var(--lace), linear-gradient(180deg, #ffeaef 0%, #fdeef4 55%, #eaf4fc 100%); background-size: 160px 160px, 100% 100%; background-attachment: scroll, fixed; }
+  .tabs, .views, #stageArea { position: relative; z-index: 1; }
+  #intro .txt, #intro .edge, #intro .corner { transition: opacity .55s ease, transform .55s ease; }
+  #intro.zooming .txt { opacity: 0; transform: translateY(14px); }
+  #intro.zooming .edge, #intro.zooming .corner { opacity: 0; }
+  .card.wip {
+    cursor: default; border-style: dashed; border-color: var(--baby); display: flex; flex-direction: column; align-items: center;
+    background: repeating-linear-gradient(135deg, #ffffff 0 7px, #fff4f8 7px 14px);
+  }
+  .card.wip:hover { background: repeating-linear-gradient(135deg, #ffffff 0 7px, #fff4f8 7px 14px); }
+  .card.wip .wip-ico { width: 100%; height: 56px; background: var(--flake) center / 30px no-repeat; opacity: .75; }
+  .card.wip .cap { color: var(--rose); font-weight: 600; }
+  .card.wip .wip-sub { font-family: var(--serif); font-style: italic; font-size: .8rem; color: var(--ice-deep); margin-top: 1px; }
+  #snowBg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  h1 { display: inline-flex; align-items: center; gap: .45em; }
+  h1::before, h1::after { content: ""; width: .7em; height: .7em; background: var(--flake) center / contain no-repeat; display: inline-block; }
+  .subtitle { color: var(--ice-deep); }
+  .tab:not([aria-selected="true"]):hover { border-color: var(--ice); }
+  .half h2 small { color: var(--ice-deep); }
+  .card .cap { color: #7d8fb0; }
+
+  /* ---------- intro ---------- */
+  #intro {
+    position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 35%, #fff6f9 0%, #ffeaef 45%, #e6f3fc 100%);
+    transition: opacity .9s ease, visibility .9s; text-align: center; padding: 24px;
+  }
+  #intro.gone { opacity: 0; visibility: hidden; }
+  #intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* lace frame around the intro */
+  #intro { --edge: 40px; --scallop-v: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='36' viewBox='0 0 18 36'><path d='M0 0 V36 H2 A14 18 0 0 0 2 0 Z' fill='white'/><path d='M2 36 A14 18 0 0 0 2 0' fill='none' stroke='%23ff99c1' stroke-width='1'/><path d='M3 31 A9.5 13 0 0 0 3 5' fill='none' stroke='%238ccdf2' stroke-width='.8' stroke-dasharray='1 2'/><circle cx='7.5' cy='18' r='2.3' fill='none' stroke='%23ff99c1' stroke-width='.9'/><circle cx='14' cy='18' r='.9' fill='%238ccdf2'/><circle cx='5' cy='9' r='.7' fill='%23ff99c1'/><circle cx='5' cy='27' r='.7' fill='%23ff99c1'/></svg>"); }
+  #intro .edge { position: absolute; z-index: 1; background: #fff var(--lace); background-size: 160px 160px; pointer-events: none; }
+  #intro .edge.t { top: 0; left: 0; right: 0; height: var(--edge); }
+  #intro .edge.b { bottom: 0; left: 0; right: 0; height: var(--edge); }
+  #intro .edge.l { top: 0; bottom: 0; left: 0; width: var(--edge); }
+  #intro .edge.r { top: 0; bottom: 0; right: 0; width: var(--edge); }
+  #intro .edge::after { content: ""; position: absolute; }
+  #intro .edge.t::after, #intro .edge.b::after { left: 0; right: 0; height: 18px; background: var(--scallop) repeat-x; background-size: 36px 18px; }
+  #intro .edge.t::after { top: 100%; }
+  #intro .edge.b::after { bottom: 100%; transform: scaleY(-1); }
+  #intro .edge.l::after, #intro .edge.r::after { top: 0; bottom: 0; width: 18px; background: var(--scallop-v) repeat-y; background-size: 18px 36px; }
+  #intro .edge.l::after { left: 100%; }
+  #intro .edge.r::after { right: 100%; transform: scaleX(-1); }
+  #intro .corner { position: absolute; z-index: 2; width: 54px; height: 54px; background: #fff var(--flake) center / 38px no-repeat; border-radius: 50%; border: 1px solid var(--baby); pointer-events: none; }
+  #intro .corner.tl { top: 12px; left: 12px; } #intro .corner.tr { top: 12px; right: 12px; }
+  #intro .corner.bl { bottom: 12px; left: 12px; } #intro .corner.br { bottom: 12px; right: 12px; }
+  #intro .globe-spot { width: min(40vh, 66vw); height: calc(min(40vh, 66vw) * 1.25); flex: none; }
+  #intro .choreo, header .choreo { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--berry); margin-top: 6px; }
+  #intro .count { margin: 12px 0 18px; }
+  @media (max-width: 820px) {
+    #intro { --edge: 22px; }
+    #intro .corner { width: 40px; height: 40px; background-size: 28px; top: auto; }
+    #intro .corner.tl, #intro .corner.tr { top: 4px; } #intro .corner.bl, #intro .corner.br { bottom: 4px; }
+    #intro .corner.tl, #intro .corner.bl { left: 4px; } #intro .corner.tr, #intro .corner.br { right: 4px; }
+  }
+  #intro .txt { position: relative; z-index: 2; margin-top: 18px; }
+  #intro h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+  #intro .kicker { font-size: .82rem; letter-spacing: .3em; text-transform: uppercase; color: var(--ice-deep); margin-top: 6px; }
+  #intro .count { display: flex; justify-content: center; gap: 18px; margin: 16px 0 20px; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--muted); }
+  #intro .count span { transition: color .12s, transform .12s; display: inline-block; }
+  #intro .count span.on { color: var(--rose); transform: scale(1.15); }
+  #intro button { font-family: var(--serif); font-style: italic; font-size: 1.25rem; padding: 10px 34px; background: var(--rose); color: #fff; border-color: var(--rose); }
+  #intro button:hover { background: #ff73ad; }
+  #intro .hint { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+  @media (prefers-reduced-motion: reduce) { #intro { transition: none; } }
+
+  /* ---------- gold accents ---------- */
+  :root { --gold: #c9a24a; --gold-l: #f1dc9e; --gold-grad: linear-gradient(135deg, #fbeab2, #e2b95a 45%, #b8892f 75%, #f1dc9e); }
+  .choreo { display: inline-flex; align-items: center; gap: .7em; }
+  .choreo::before, .choreo::after { content: ""; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .choreo::after { transform: scaleX(-1); }
+  h1::before, h1::after { filter: sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(.95); }
+  .half.n13 { border-color: var(--gold-l); outline-color: var(--gold); box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--gold-l); }
+  .half h2 { position: relative; }
+  .half h2::after { content: ""; display: block; width: 140px; height: 8px; margin: 4px auto 0;
+    background: radial-gradient(circle, var(--gold) 0 2.5px, transparent 3px) center / 8px 8px no-repeat,
+                linear-gradient(90deg, transparent, var(--gold) 30%, transparent 48%, transparent 52%, var(--gold) 70%, transparent) center / 100% 1px no-repeat; }
+  button.primary, .seg button[aria-pressed="true"], .tab[aria-selected="true"] { box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 0 0 1px var(--gold); }
+  .beat.on { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold); }
+  .card.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,162,74,.18); }
+  .card .bar i { background: var(--gold-grad); }
+  .controls { box-shadow: inset 0 1px 0 var(--gold-l); }
+  #intro .corner { border: 1.5px solid var(--gold); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold-l); }
+  #intro .edge.t { box-shadow: inset 0 -1px 0 var(--gold-l); } #intro .edge.b { box-shadow: inset 0 1px 0 var(--gold-l); }
+  #intro .edge.l { box-shadow: inset -1px 0 0 var(--gold-l); } #intro .edge.r { box-shadow: inset 1px 0 0 var(--gold-l); }
+  #intro button { box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold), 0 8px 22px rgba(201,162,74,.25); }
+  #intro .kicker { color: #a87b2c; }
+</style>
+</head>
+<body>
+  <canvas id="snowBg" aria-hidden="true"></canvas>
+  <div id="intro" role="dialog" aria-label="Заставка">
+    <canvas id="introCv" aria-hidden="true"></canvas>
+    <div class="edge t"></div><div class="edge b"></div><div class="edge l"></div><div class="edge r"></div>
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="globe-spot" aria-hidden="true"></div>
+    <div class="txt">
+      <h1>Расстановка</h1>
+      <div class="kicker">Новогодний вальс 2026 · 13 пар</div>
+      <div class="choreo">Хореограф: Ленько К.Д.</div>
+      <div class="count" aria-hidden="true"><span>раз</span><span>два</span><span>три</span></div>
+      <button id="introGo" type="button">Открыть расстановку</button>
+      <div class="hint">или нажмите Enter</div>
+    </div>
+  </div>
+  <header>
+    <h1>Расстановка</h1>
+    <p class="subtitle" id="subtitle"></p>
+    <p class="choreo">Хореограф: Ленько К.Д.</p>
+  </header>
+
+
+  <main id="stageArea"></main>
+
+  <div class="controls" role="toolbar" aria-label="Управление анимацией">
+    <div class="group">
+      <button id="btnPlay" class="primary" aria-label="Пауза">⏸ Пауза</button>
+      <button id="btnReset">↺ Сначала</button>
+    </div>
+    <div class="group">
+      <button id="btnPrev" aria-label="Назад">◀ Часть</button>
+      <button id="btnNext" aria-label="Вперёд">Часть ▶</button>
+    </div>
+    <div class="group seg" role="group" aria-label="Скорость">
+      <span class="group-label">Скорость</span>
+      <button data-speed="0.5" aria-pressed="false">0.5×</button>
+      <button data-speed="1" aria-pressed="true">1×</button>
+      <button data-speed="2" aria-pressed="false">2×</button>
+    </div>
+    <label class="toggle"><input type="checkbox" id="chkArrows" checked> Стрелки переходов</label>
+    <label class="toggle"><input type="checkbox" id="chkTrails" checked> Следы движения</label>
+    <div class="group beats" aria-hidden="true">
+      <div class="beat accent" id="b0">1</div>
+      <div class="beat" id="b1">2</div>
+      <div class="beat" id="b2">3</div>
+      <span class="measure" id="measure">Такт 1</span>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  // Russian plurals: 1 пара, 2 пары, 5 пар
+  const plural = (n, one, few, many) => {
+    const a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return many;
+    if (b > 1 && b < 5) return few;
+    return b === 1 ? one : many;
+  };
+  const pairs = n => `${n} ${plural(n, 'пара', 'пары', 'пар')}`;
+
+  // ================= Settings =================
+  const CFG = {
+    measuresPerMinute: 60,          // 1× tempo: 60 measures/min, 3 beats each
+    beatWeights: [0.44, 0.30, 0.26],
+    easedShare: 0.65,
+    partnerDist: 0.085,             // centre → each partner in hold (world units)
+    holdOffset: 0.026,              // sideways offset of the ballroom hold
+    dancerRadius: 0.04,             // dancer size in hold
+    soloRadius: 0.056,              // dancer size when walking alone (number drawn inside)
+    sepX: 0.13,                     // partners' distance from their spot before they take hold
+    trailWindow: 1.15,
+    trailStep: 1 / 96,
+    previewMeasures: 2,             // arrows fade in this many measures before a move
+  };
+
+  // Figure indices
+  const RECT = 0, WEDGE = 1, LINES = 2, CIRCLE = 3, CIRCLES = 4, COMB0 = 5, COMB1 = 6, MID1 = 7, SWAP = 8, MID2 = 9, COLUMN = 10;
+
+  // ================= Timeline (measures) =================
+  // card = which scheme of the storyboard the phase belongs to
+  const PH = [
+    { type: 'hold', fig: RECT, dur: 6, card: 0 },
+    { type: 'split', dur: 4, card: 1 },
+    { type: 'meet', dur: 2, card: 2 },
+    { type: 'solo', dur: 6, card: 2 },
+    { type: 'gather', dur: 4, card: 3 },
+    { type: 'pair', dur: 2, card: 3 },
+    { type: 'hold', fig: CIRCLE, dur: 6, card: 3, again: true },
+    { type: 'move', fig: CIRCLE, fig1: COMB0, dur: 3, card: 4 },                    // top line + two side columns
+    { type: 'move', fig: COMB0, fig1: COMB1, dur: 6, card: 4, promenade: true },    // comb: all at once
+    { type: 'hold', fig: COMB1, dur: 2, card: 4 },
+    { type: 'move', fig: COMB1, fig1: MID1, dur: 4, card: 5 },     // top line → middle
+    { type: 'hold', fig: MID1, dur: 6, card: 5 },                  // they dance in the middle
+    { type: 'move', fig: MID1, fig1: SWAP, dur: 4, card: 6 },      // left column ↑, middle ←
+    { type: 'hold', fig: SWAP, dur: 2, card: 6 },
+    { type: 'move', fig: SWAP, fig1: MID2, dur: 4, card: 7 },      // new top → middle
+    { type: 'hold', fig: MID2, dur: 6, card: 7 },                  // they dance in the middle
+    { type: 'move', fig: MID2, fig1: COLUMN, dur: 4, card: 8, promenade: true },   // everyone into one column
+    { type: 'hold', fig: COLUMN, dur: 4, card: 8, promenade: true },
+    { type: 'move', fig: COLUMN, fig1: CIRCLES, dur: 4, card: 9, promenade: true },
+    { type: 'hold', fig: CIRCLES, dur: 6, card: 9 },
+    { type: 'move', fig: CIRCLES, fig1: RECT, dur: 4, card: 9, wrap: true },
+  ];
+  // order in which couples move from figure to figure after the circle is formed
+  const CHAIN = [[MID2, COLUMN], [COLUMN, CIRCLES], [CIRCLES, RECT]];
+  const PH_START = [];
+  let CYCLE = 0;
+  for (const p of PH) { PH_START.push(CYCLE); CYCLE += p.dur; }
+  const CARDS = ['Прямоугольник 3×5', 'Расход в колонны', 'Соло · колонны едут', 'В круг', 'Расчёска', 'Верх → центр', 'Левые ↑ · центр ←', 'Верх → центр', 'Колонна', 'Два круга'];
+  const CARD_START = CARDS.map((_, c) => PH_START[PH.findIndex(p => p.card === c)]);
+  const CARD_END = CARDS.map((_, c) => { let e = 0; PH.forEach((p, i) => { if (p.card === c) e = PH_START[i] + p.dur; }); return e; });
+  const CENTER_SLOT = 7;   // middle of the 3×5 rectangle (middle row, 3rd spot)
+
+  const state = { t: 0, t2: 0, n: 13, view: 'main', variant: 0, playing: true, speed: 1, trails: true, arrows: true };
+
+  // ================= Helpers =================
+  const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
+  const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeInOutSine  = x => -(Math.cos(Math.PI * x) - 1) / 2;
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+  // Continuous "danced measures": accented step on 1, gliding on 2–3. Equal to t at every bar line.
+  function dancedMeasures(t) {
+    const m = Math.floor(t), u = t - m;
+    const pb = u * 3, b = Math.min(2, Math.floor(pb)), f = pb - b;
+    const w = CFG.beatWeights;
+    let acc = 0;
+    for (let i = 0; i < b; i++) acc += w[i];
+    const e = b === 0 ? easeInOutCubic(f) : easeInOutSine(f);
+    return m + CFG.easedShare * (acc + w[b] * e) + (1 - CFG.easedShare) * u;
+  }
+  const riseFall = t => 0.5 - 0.5 * Math.cos(2 * Math.PI * (t - Math.floor(t)));
+
+  // Optimal assignment (Hungarian algorithm): everyone takes the nearest free spot.
+  function hungarian(cost) {
+    const n = cost.length, INF = 1e18;
+    const u = new Float64Array(n + 1), v = new Float64Array(n + 1);
+    const p = new Int32Array(n + 1), way = new Int32Array(n + 1);
+    for (let i = 1; i <= n; i++) {
+      p[0] = i; let j0 = 0;
+      const minv = new Float64Array(n + 1).fill(INF);
+      const used = new Uint8Array(n + 1);
+      do {
+        used[j0] = 1;
+        const i0 = p[j0]; let delta = INF, j1 = 0;
+        for (let j = 1; j <= n; j++) if (!used[j]) {
+          const cur = cost[i0 - 1][j - 1] - u[i0] - v[j];
+          if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
+          if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+        }
+        for (let j = 0; j <= n; j++) {
+          if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
+        }
+        j0 = j1;
+      } while (p[j0] !== 0);
+      do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+    }
+    const res = new Array(n);
+    for (let j = 1; j <= n; j++) res[p[j] - 1] = j - 1;
+    return res;
+  }
+
+  // ================= Figures =================
+  // World: floor centre (0,0), x right, y towards the back of the hall; the audience is at the bottom.
+  function buildFigures(n) {
+    const figs = [];
+    {
+      const rows = [5, 5, n - 10], ys = [-0.55, 0, 0.55], sx = 0.5, slots = [];
+      rows.forEach((cnt, r) => { for (let i = 0; i < cnt; i++) slots.push({ x: (i - (cnt - 1) / 2) * sx, y: ys[r] }); });
+      figs.push({
+        name: 'Прямоугольник 3×5', slots,
+        guide: { type: 'rect', x0: -1.0, x1: 1.0, ys },
+        desc: n === 15
+          ? 'Начало: 3 ряда по 5 пар лицом к зрителям, все 15 мест заняты. Пара 1 стоит впереди слева.'
+          : `Начало: та же сетка 3×5 — по 5 пар в двух передних рядах и ${pairs(n - 10)} по центру в заднем ряду; ${15 - n === 1 ? 'одно место пустое' : (15 - n) + ' места пустые'}. Пара 1 стоит впереди слева.`,
+      });
+    }
+    {
+      const odd = n % 2 === 1, k = Math.floor(n / 2), dx = 0.17, dy = 0.27, y0 = -0.9, slots = [];
+      if (odd) slots.push({ x: 0, y: y0 });
+      for (let i = 0; i < k; i++) {
+        const off = odd ? (i + 1) * dx : 0.14 + i * dx;
+        const yy = odd ? y0 + (i + 1) * dy : y0 + i * dy;
+        slots.push({ x: -off, y: yy }, { x: off, y: yy });
+      }
+      const tipX = odd ? 0 : 0.14;
+      const endX = odd ? k * dx : 0.14 + (k - 1) * dx, endY = odd ? y0 + k * dy : y0 + (k - 1) * dy;
+      figs.push({
+        name: 'Клин', slots,
+        guide: { type: 'wedge', tipX, y0, endX, endY },
+        desc: odd
+          ? `Клин остриём к зрителям: на вершине одна ведущая пара, в каждом крыле ${pairs(k)}.`
+          : `Клин остриём к зрителям: впереди две ведущие пары рядом, в каждом крыле ${pairs(k)}.`,
+      });
+    }
+    {
+      const nb = Math.ceil(n / 2), nf = Math.floor(n / 2), sp = 0.32, slots = [];
+      const shift = nb === nf ? sp / 4 : 0;
+      for (let i = 0; i < nf; i++) slots.push({ x: (i - (nf - 1) / 2) * sp - shift, y: -0.45 });
+      for (let i = 0; i < nb; i++) slots.push({ x: (i - (nb - 1) / 2) * sp + shift, y: 0.45 });
+      figs.push({
+        name: 'Две линии', slots,
+        guide: { type: 'lines', ys: [-0.45, 0.45], x: (Math.max(nb, nf) - 1) / 2 * sp + 0.2 },
+        desc: nb !== nf
+          ? `Две линии в шахматном порядке: ${pairs(nf)} впереди, ${pairs(nb)} сзади — каждая пара стоит в просвете другой линии.`
+          : `Две линии по ${nf} пар со сдвигом на полшага, чтобы никто никого не закрывал.`,
+      });
+    }
+    {
+      const r = 1.05, slots = [];
+      for (let i = 0; i < n; i++) slots.push({ r, a: -Math.PI / 2 + i * 2 * Math.PI / n, dir: 1, trav: 2 * (2 * Math.PI / n) });
+      figs.push({
+        name: 'Круг', slots,
+        guide: { type: 'circles', rs: [r] },
+        desc: `Все ${n} пар на одном большом круге, через каждые ${(360 / n).toFixed(n === 15 ? 0 : 2)}°; круг движется против часовой стрелки по линии танца.`,
+      });
+    }
+    {
+      const inner = 5, outer = n - inner, ri = 0.45, ro = 1.12, slots = [];
+      for (let j = 0; j < inner; j++) slots.push({ r: ri, a: -Math.PI / 2 + j * 2 * Math.PI / inner, dir: -1, trav: 2 * Math.PI / inner });
+      for (let j = 0; j < outer; j++) slots.push({ r: ro, a: -Math.PI / 2 + Math.PI / outer + j * 2 * Math.PI / outer, dir: 1, trav: 2 * Math.PI / outer });
+      figs.push({
+        name: 'Два круга', slots,
+        guide: { type: 'circles', rs: [ri, ro] },
+        desc: `${pairs(inner)} во внутреннем круге, ${pairs(outer)} во внешнем; круги движутся в разные стороны.`,
+      });
+    }
+    // Comb: a top line + two side columns of 5, staggered by half a step so they can pass through each other.
+    {
+      const topN = n - 10, CX = 1.05, step = 0.43, topStep = 0.4, TOP0 = 0.98, TOP1 = 1.15;
+      const xsTop = [...Array(topN).keys()].map(k => (k - (topN - 1) / 2) * topStep);
+      const yL = [0, 1, 2, 3, 4].map(k => -1.12 + k * step), yR = yL.map(y => y + step / 2);
+      const guide = topY => ({ type: 'comb', topY, tx: (topN - 1) / 2 * topStep + 0.2, CX, y0: -1.25, y1: yR[4] + 0.15 });
+      figs.push({
+        name: 'Линии для расчёски',
+        slots: [...xsTop.map(x => ({ x, y: TOP0 })), ...yL.map(y => ({ x: -CX, y })), ...yR.map(y => ({ x: CX, y }))],
+        guide: guide(TOP0), desc: '',
+      });
+      figs.push({
+        name: 'После расчёски',
+        slots: [...xsTop.map(x => ({ x, y: TOP1 })), ...yL.map(y => ({ x: CX, y })), ...yR.map(y => ({ x: -CX, y }))],
+        guide: guide(TOP1),
+        desc: 'Боковые колонны поменялись местами, верхняя линия стоит у задней стены; пары снова начинают кружиться.',
+      });
+
+      // Middle / swap figures. Slot order is always [top group…, group on the right…, group on the left…].
+      const ring = m => [...Array(m).keys()].map(k => ({
+        r: 0.42, a: -Math.PI / 2 + (m % 2 === 0 ? Math.PI / m : 0) + k * 2 * Math.PI / m, dir: 1, trav: 2 * Math.PI / m }));
+      const colAt = (x, m) => [...Array(m).keys()].map(k => ({ x, y: -0.2 + (k - (m - 1) / 2) * step }));
+      const topLine = m => [...Array(m).keys()].map(k => ({ x: (k - (m - 1) / 2) * topStep, y: TOP1 }));
+      const rightCol = yL.map(y => ({ x: CX, y })), leftCol = yR.map(y => ({ x: -CX, y }));
+      const parts = (circles, vlines, hlines) => ({ type: 'parts', circles, vlines, hlines });
+      const vR = { x: CX, y0: yL[0] - 0.15, y1: yL[4] + 0.15 }, vL = { x: -CX, y0: yR[0] - 0.15, y1: yR[4] + 0.15 };
+      const vL2 = { x: -CX, y0: -0.2 - (topN - 1) / 2 * step - 0.15, y1: -0.2 + (topN - 1) / 2 * step + 0.15 };
+      figs[MID1] = {
+        name: 'Верхняя группа в центре', slots: [...ring(topN), ...rightCol, ...leftCol],
+        guide: parts([0.42], [vR, vL], []),
+        desc: `${pairs(topN)} сверху танцуют маленьким кругом в центре, боковые колонны танцуют на месте.`,
+        moveTitle: 'Верхняя линия → в центр',
+        moveDesc: `${pairs(topN)} из верхней линии спускаются в центр зала и встают маленьким кругом.`,
+      };
+      figs[SWAP] = {
+        name: 'Левые ↑ · центр ←', slots: [...colAt(-CX, topN), ...rightCol, ...topLine(5)],
+        guide: parts([], [vR, vL2], [{ y: TOP1, x: 2 * topStep + 0.2 }]),
+        desc: 'Новые места: линия наверху и по колонне с каждой стороны. Все танцуют на месте.',
+        moveTitle: 'Левая колонна ↑ · центр ← (одновременно)',
+        moveDesc: `Одновременно: 5 пар левой колонны поднимаются наверх, а ${pairs(topN)} из центра уходят на левую сторону. Правая колонна стоит на месте и танцует.`,
+      };
+      figs[MID2] = {
+        name: 'Новая верхняя группа в центре', slots: [...colAt(-CX, topN), ...rightCol, ...ring(5)],
+        guide: parts([0.42], [vR, vL2], []),
+        desc: '5 пар сверху танцуют маленьким кругом в центре, боковые колонны танцуют на месте.',
+        moveTitle: 'Верхняя линия → в центр',
+        moveDesc: 'Теперь в центр спускаются 5 пар, которые стоят наверху, и танцуют маленьким кругом.',
+      };
+      // One vertical column down the middle of the hall (promenade hold — too tight to turn)
+      figs[COLUMN] = {
+        name: 'Одна вертикальная колонна',
+        slots: [...Array(n).keys()].map(k => ({ x: 0, y: 1.2 - k * 2.4 / (n - 1) })),
+        guide: parts([], [{ x: 0, y0: -1.28, y1: 1.28 }], []),
+        desc: `Все ${n} пар стоят в одной колонне по центру зала, бок о бок, в позиции «променад».`,
+        moveTitle: 'Все в одну вертикальную колонну',
+        moveDesc: `Круг из центра и обе боковые колонны сходятся в одну колонну из ${n} пар по центру зала (позиция «променад», без вращения).`,
+      };
+    }
+    return figs;
+  }
+
+  // Slot position; frac = how far through the figure's hold (circles travel, the rest stay put).
+  function slotPos(slot, frac) {
+    if (slot.r === undefined) return { x: slot.x, y: slot.y };
+    const a = slot.a + slot.dir * slot.trav * frac;
+    return { x: slot.r * Math.cos(a), y: slot.r * Math.sin(a) };
+  }
+
+  // Columns: two columns of 7. Men start on the left at the top, ladies on the right at the bottom;
+  // during the solo the men's columns slide down to the bottom-left, the ladies' up to the top-right.
+  const COL_LEN = 7, COL_DX = 0.3, COL_DY = 0.26, COL_X = 1.24, COL_Y = 1.14;
+  const COL_SHIFT = 2 * COL_Y - (COL_LEN - 1) * COL_DY;
+  function columnSlots(m, sign) {
+    const out = [];
+    for (let j = 0; j < m; j++) {
+      const col = Math.floor(j / COL_LEN), row = j % COL_LEN;
+      out.push(sign < 0
+        ? { x: -COL_X + col * COL_DX, y: COL_Y - row * COL_DY }
+        : { x: COL_X - col * COL_DX, y: -COL_Y + row * COL_DY });
+    }
+    return out;
+  }
+  const shiftMen = (pt, v) => ({ x: pt.x, y: pt.y - COL_SHIFT * v });
+  const shiftLadies = (pt, v) => ({ x: pt.x, y: pt.y + COL_SHIFT * v });
+  const colGuide = v => ({ type: 'columns', v });
+
+  function holdPose(x, y, phi) {
+    const ax = Math.cos(phi), ay = Math.sin(phi), px = -ay, py = ax;
+    const D = CFG.partnerDist, O = CFG.holdOffset;
+    return { gx: x + ax * D + px * O, gy: y + ay * D + py * O, lx: x - ax * D - px * O, ly: y - ay * D - py * O };
+  }
+  // Partners spiral in from distance r0 (man at angle a0) into the turning hold.
+  // Phases start on a bar line, where phi ≡ 0, so this is seamless at both ends.
+  function closeIn(x, y, r0, a0, phi, k) {
+    const th = phi + (1 - k) * a0, r = lerp(r0, CFG.partnerDist, k), O = CFG.holdOffset * k;
+    const ax = Math.cos(th), ay = Math.sin(th), px = -ay, py = ax;
+    return { gx: x + ax * r + px * O, gy: y + ay * r + py * O, lx: x - ax * r - px * O, ly: y - ay * r - py * O };
+  }
+  function pose(gx, gy, lx, ly, paired) {
+    return { gx, gy, lx, ly, cx: (gx + lx) / 2, cy: (gy + ly) / 2, paired };
+  }
+
+  // ================= Drawing helpers =================
+  const COL = { g: '53,96,154', l: '254,91,158', c: '205,70,125' };
+
+  function arrow(ctx, x1, y1, x2, y2, head) {
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+    if (L < head * 1.6) return;
+    const ux = dx / L, uy = dy / L;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * head * 0.8, y2 - uy * head * 0.8); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - ux * head - uy * head * 0.55, y2 - uy * head + ux * head * 0.55);
+    ctx.lineTo(x2 - ux * head + uy * head * 0.55, y2 - uy * head - ux * head * 0.55);
+    ctx.closePath(); ctx.fill();
+  }
+
+  function curvedArrow(ctx, x1, y1, cx, cy, x2, y2, head) {
+    if (Math.hypot(x2 - x1, y2 - y1) < head * 1.6) return;
+    const dx = x2 - cx, dy = y2 - cy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2 - ux * head * 0.8, y2 - uy * head * 0.8); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - ux * head - uy * head * 0.55, y2 - uy * head + ux * head * 0.55);
+    ctx.lineTo(x2 - ux * head + uy * head * 0.55, y2 - uy * head - ux * head * 0.55);
+    ctx.closePath(); ctx.fill();
+  }
+  // control point that bows a path away from the hall centre
+  function bowCtrl(a, b, bulge) {
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy);
+    if (L < 1e-6) return { x: mx, y: my };
+    let px = -dy / L, py = dx / L;
+    if (px * mx + py * my < 0) { px = -px; py = -py; }
+    return { x: mx + px * bulge * L, y: my + py * bulge * L };
+  }
+  const bez = (a, c, b, q) => ({
+    x: (1 - q) * (1 - q) * a.x + 2 * (1 - q) * q * c.x + q * q * b.x,
+    y: (1 - q) * (1 - q) * a.y + 2 * (1 - q) * q * c.y + q * q * b.y,
+  });
+
+  // boxes around the men's / ladies' columns for a given shift v (0..1)
+  function columnBoxes(v) {
+    const pad = 0.12, w = COL_DX + 2 * pad, h = (COL_LEN - 1) * COL_DY + 2 * pad;
+    return {
+      men: { x: -COL_X - pad, top: COL_Y + pad - COL_SHIFT * v, w, h },
+      ladies: { x: COL_X - COL_DX - pad, top: -COL_Y + (COL_LEN - 1) * COL_DY + pad + COL_SHIFT * v, w, h },
+    };
+  }
+
+  function drawGuide(ctx, g, X, Y, s) {
+    ctx.beginPath();
+    if (g.type === 'rect') {
+      const pad = 0.2, top = g.ys[g.ys.length - 1] + pad, bot = g.ys[0] - pad;
+      ctx.rect(X(g.x0 - pad), Y(top), (g.x1 - g.x0 + 2 * pad) * s, (top - bot) * s);
+      for (const y of g.ys) { ctx.moveTo(X(g.x0 - pad), Y(y)); ctx.lineTo(X(g.x1 + pad), Y(y)); }
+    } else if (g.type === 'wedge') {
+      for (const sg of [-1, 1]) { ctx.moveTo(X(sg * g.tipX), Y(g.y0)); ctx.lineTo(X(sg * g.endX), Y(g.endY)); }
+      if (g.tipX > 0) { ctx.moveTo(X(-g.tipX), Y(g.y0)); ctx.lineTo(X(g.tipX), Y(g.y0)); }
+    } else if (g.type === 'lines') {
+      for (const y of g.ys) { ctx.moveTo(X(-g.x), Y(y)); ctx.lineTo(X(g.x), Y(y)); }
+    } else if (g.type === 'circles') {
+      for (const r of g.rs) { ctx.moveTo(X(r), Y(0)); ctx.arc(X(0), Y(0), r * s, 0, Math.PI * 2); }
+    } else if (g.type === 'parts') {
+      for (const r of g.circles) { ctx.moveTo(X(r), Y(0)); ctx.arc(X(0), Y(0), r * s, 0, Math.PI * 2); }
+      for (const v of g.vlines) { ctx.moveTo(X(v.x), Y(v.y0)); ctx.lineTo(X(v.x), Y(v.y1)); }
+      for (const h of g.hlines) { ctx.moveTo(X(-h.x), Y(h.y)); ctx.lineTo(X(h.x), Y(h.y)); }
+    } else if (g.type === 'comb') {
+      ctx.moveTo(X(-g.tx), Y(g.topY)); ctx.lineTo(X(g.tx), Y(g.topY));
+      for (const x of [-g.CX, g.CX]) { ctx.moveTo(X(x), Y(g.y0)); ctx.lineTo(X(x), Y(g.y1)); }
+    } else if (g.type === 'rings') {
+      for (const r of g.rings) {
+        const rr = r.r > 0 ? r.r : 0.15;
+        ctx.moveTo(X(r.cx + rr), Y(r.cy)); ctx.arc(X(r.cx), Y(r.cy), rr * s, 0, Math.PI * 2);
+      }
+    } else if (g.type === 'columns') {
+      const b = columnBoxes(g.v);
+      for (const k of ['men', 'ladies']) ctx.rect(X(b[k].x), Y(b[k].top), b[k].w * s, b[k].h * s);
+    }
+    ctx.stroke();
+  }
+
+  function drawFloor(ctx, X, Y, s, detailed) {
+    const fx = 1.42, fyT = 1.3, fyB = -1.3;
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.strokeStyle = 'rgba(255,153,193,0.95)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(X(-fx), Y(fyT), 2 * fx * s, (fyT - fyB) * s, 8);
+    else ctx.rect(X(-fx), Y(fyT), 2 * fx * s, (fyT - fyB) * s);
+    ctx.fill(); ctx.stroke();
+    if (!detailed) return;
+    ctx.strokeStyle = 'rgba(255,153,193,0.2)';
+    ctx.beginPath();
+    for (let x = -1.25; x <= 1.26; x += 0.25) { const px = Math.round(X(x)) + 0.5; ctx.moveTo(px, Y(fyT)); ctx.lineTo(px, Y(fyB)); }
+    for (let y = -1.25; y <= 1.26; y += 0.25) { const py = Math.round(Y(y)) + 0.5; ctx.moveTo(X(-fx), py); ctx.lineTo(X(fx), py); }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,153,193,0.5)';
+    ctx.beginPath();
+    ctx.moveTo(X(-fx), Math.round(Y(0)) + 0.5); ctx.lineTo(X(fx), Math.round(Y(0)) + 0.5);
+    ctx.moveTo(Math.round(X(0)) + 0.5, Y(fyT)); ctx.lineTo(Math.round(X(0)) + 0.5, Y(fyB));
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(254,91,158,0.85)';
+    ctx.beginPath(); ctx.arc(X(0), Y(0), 2.5, 0, Math.PI * 2); ctx.fill();
+    // lace trim: scallops with eyelets all around the floor + a thin inner line
+    const r = 0.055, dot = Math.max(1, s * 0.006);
+    ctx.strokeStyle = 'rgba(255,153,193,0.9)'; ctx.fillStyle = 'rgba(255,153,193,0.9)'; ctx.lineWidth = 1;
+    const edge = (len, at, startA) => {
+      const k = Math.round(len / (2 * r)), rr = len / k / 2;
+      for (let i = 0; i < k; i++) {
+        const p = at(-len / 2 + rr + 2 * rr * i);
+        ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), rr * s, startA, startA + Math.PI); ctx.stroke();
+        const q = at(-len / 2 + rr + 2 * rr * i, rr * 0.55);
+        ctx.beginPath(); ctx.arc(X(q.x), Y(q.y), dot, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+    edge(2 * fx, (t, o = 0) => ({ x: t, y: fyT + o }), Math.PI);             // top, scallops up
+    edge(2 * fx, (t, o = 0) => ({ x: t, y: fyB - o }), 0);                   // bottom, down
+    edge(fyT - fyB, (t, o = 0) => ({ x: -fx - o, y: t }), Math.PI / 2);      // left
+    edge(fyT - fyB, (t, o = 0) => ({ x: fx + o, y: t }), -Math.PI / 2);      // right
+    ctx.strokeStyle = 'rgba(255,153,193,0.55)';
+    ctx.setLineDash([1, 3]);
+    ctx.strokeRect(X(-fx + 0.04), Y(fyT - 0.04), (2 * fx - 0.08) * s, (fyT - fyB - 0.08) * s);
+    ctx.setLineDash([]);
+    const fs = Math.max(11, Math.round(s * 0.068));
+    ctx.font = `italic 500 ${fs}px "Cormorant Garamond", "Playfair Display", "Bodoni 72", Didot, Georgia, serif`;
+    ctx.fillStyle = 'rgba(138,47,85,0.75)';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
+    ctx.fillText('зрители', X(0), Y(-1.47));
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  }
+
+  // ================= Formation =================
+  class Formation {
+    constructor(n, canvas, storyEl, figEl, descEl, theme) {
+      this.n = n;
+      this.canvas = canvas; this.ctx = canvas.getContext('2d');
+      this.figEl = figEl; this.descEl = descEl;
+      this.theme = theme;
+      this.figs = buildFigures(n);
+      this.MEN = columnSlots(n - 1, -1);
+      this.LADIES = columnSlots(n - 1, 1);
+      this.cycles = [];
+      this.trails = Array.from({ length: n }, () => []);
+      this.lastKey = ''; this.thumbCycle = -1;
+      this.buildStory(storyEl);
+      new ResizeObserver(() => this.resize()).observe(canvas.parentElement);
+      new ResizeObserver(() => this.drawThumbs(Math.max(0, this.thumbCycle))).observe(storyEl);
+      this.resize();
+    }
+
+    // Everything that depends on who stands where in a given cycle.
+    cycle(c) {
+      const n = this.n, figs = this.figs;
+      while (this.cycles.length <= c) {
+        const prev = this.cycles[this.cycles.length - 1];
+        const A = [];
+        A[RECT] = prev ? prev.next : Array.from({ length: n }, (_, i) => i);
+        const rc = A[RECT].map(sl => slotPos(figs[RECT].slots[sl], 0));
+        const solo = A[RECT].indexOf(CENTER_SLOT);
+        const others = rc.map((_, i) => i).filter(i => i !== solo);
+        // columns (men top-left, ladies bottom-right), then shifted (men bottom-left, ladies top-right)
+        const hm = hungarian(others.map(i => this.MEN.map(q => dist(rc[i], q))));
+        const hl = hungarian(others.map(i => this.LADIES.map(q => dist(rc[i], q))));
+        const gEnd = [], lEnd = [], gEnd2 = [], lEnd2 = [];
+        others.forEach((i, j) => {
+          gEnd[i] = this.MEN[hm[j]]; lEnd[i] = this.LADIES[hl[j]];
+          gEnd2[i] = shiftMen(gEnd[i], 1); lEnd2[i] = shiftLadies(lEnd[i], 1);
+        });
+        const c0 = rc[solo];
+        gEnd[solo] = { x: c0.x - 0.3, y: c0.y + 0.26 };   // the soloists step apart a little, then turn back
+        lEnd[solo] = { x: c0.x + 0.3, y: c0.y - 0.26 };
+        // circle: every couple (soloists too) gets the spot that is closest for man + lady together
+        const cs = figs[CIRCLE].slots.map(sl => slotPos(sl, 0));
+        A[CIRCLE] = hungarian(rc.map((_, i) => cs.map(q =>
+          i === solo ? 2 * dist(c0, q) : dist(gEnd2[i], q) + dist(lEnd2[i], q))));
+        // comb: the couples highest on the circle form the top line, the rest split into left / right columns
+        {
+          const cEnd = A[CIRCLE].map(sl => slotPos(figs[CIRCLE].slots[sl], 1));
+          const topN = n - 10, ids = [...Array(n).keys()];
+          const top = [...ids].sort((a, b) => cEnd[b].y - cEnd[a].y).slice(0, topN);
+          const rest = ids.filter(i => !top.includes(i)).sort((a, b) => cEnd[a].x - cEnd[b].x);
+          const groups = [[top, 0, topN], [rest.slice(0, 5), topN, 5], [rest.slice(5), topN + 5, 5]];
+          const asg = new Array(n);
+          for (const [mem, off, cnt] of groups) {
+            const sl = figs[COMB0].slots.slice(off, off + cnt);
+            const h = hungarian(mem.map(i => sl.map(q => dist(cEnd[i], q))));
+            mem.forEach((i, j) => { asg[i] = off + h[j]; });
+          }
+          A[COMB0] = asg; A[COMB1] = asg;
+          // each group keeps its own block of slots; inside a block everyone takes the nearest spot
+          const blocks = [[0, topN], [topN, 5], [topN + 5, 5]];
+          const stepAssign = (kFrom, kTo) => {
+            const prevA = A[kFrom], out = new Array(n);
+            for (const [off, cnt] of blocks) {
+              const mem = ids.filter(i => prevA[i] >= off && prevA[i] < off + cnt);
+              const from = mem.map(i => slotPos(figs[kFrom].slots[prevA[i]], 1));
+              const to = figs[kTo].slots.slice(off, off + cnt).map(sl => slotPos(sl, 0));
+              const h = hungarian(from.map(f => to.map(q => dist(f, q))));
+              mem.forEach((i, j) => { out[i] = off + h[j]; });
+            }
+            A[kTo] = out;
+          };
+          stepAssign(COMB1, MID1); stepAssign(MID1, SWAP); stepAssign(SWAP, MID2);
+        }
+        // after the comb: nearest-spot moves from figure to figure
+        let next = null;
+        for (const [k, k1] of CHAIN) {
+          const from = A[k].map(sl => slotPos(figs[k].slots[sl], 1));
+          const to = figs[k1].slots.map(sl => slotPos(sl, 0));
+          const nxt = hungarian(from.map(f => to.map(q => dist(f, q))));
+          if (k1 === RECT) next = nxt; else A[k1] = nxt;
+        }
+        this.cycles.push({ A, next, rc, solo, c0, gEnd, lEnd, gEnd2, lEnd2 });
+      }
+      return this.cycles[c];
+    }
+
+    curT() { return state.t; }
+
+    figAssign(cy, k, wrap) { return wrap && k === RECT ? cy.next : cy.A[k]; }
+    circleSpot(cy, i) { return slotPos(this.figs[CIRCLE].slots[cy.A[CIRCLE][i]], 0); }
+
+    // Straight-line moves of the phase (from → to), used for the arrows and ghost spots.
+    phaseArrows(ph, cy) {
+      const out = [], n = this.n, s = cy.solo;
+      if (ph.type === 'split') {
+        for (let i = 0; i < n; i++) {
+          out.push({ a: { x: cy.rc[i].x - 0.05, y: cy.rc[i].y + 0.03 }, b: cy.gEnd[i], col: 'g' });
+          out.push({ a: { x: cy.rc[i].x + 0.05, y: cy.rc[i].y - 0.03 }, b: cy.lEnd[i], col: 'l' });
+        }
+      } else if (ph.type === 'meet') {
+        out.push({ a: cy.gEnd[s], b: { x: cy.c0.x - 0.07, y: cy.c0.y + 0.06 }, col: 'g' });
+        out.push({ a: cy.lEnd[s], b: { x: cy.c0.x + 0.07, y: cy.c0.y - 0.06 }, col: 'l' });
+      } else if (ph.type === 'solo') {
+        for (let i = 0; i < n; i++) {
+          if (i === s) continue;
+          out.push({ a: cy.gEnd[i], b: cy.gEnd2[i], col: 'g' });
+          out.push({ a: cy.lEnd[i], b: cy.lEnd2[i], col: 'l' });
+        }
+      } else if (ph.type === 'gather') {
+        for (let i = 0; i < n; i++) {
+          const q = this.circleSpot(cy, i);
+          if (i === s) { out.push({ a: cy.c0, b: q, col: 'c' }); continue; }
+          out.push({ a: cy.gEnd2[i], b: { x: q.x - CFG.sepX, y: q.y }, col: 'g' });
+          out.push({ a: cy.lEnd2[i], b: { x: q.x + CFG.sepX, y: q.y }, col: 'l' });
+        }
+      } else if (ph.type === 'move') {
+        const Af = cy.A[ph.fig], At = this.figAssign(cy, ph.fig1, ph.wrap);
+        for (let i = 0; i < n; i++) {
+          out.push({
+            a: slotPos(this.figs[ph.fig].slots[Af[i]], 1),
+            b: slotPos(this.figs[ph.fig1].slots[At[i]], 0), col: 'c',
+          });
+        }
+      }
+      return out;
+    }
+
+    frame(t) {
+      const c = Math.floor(t / CYCLE), local = t - c * CYCLE;
+      let pi = 0;
+      while (pi < PH.length - 1 && local >= PH_START[pi + 1]) pi++;
+      const ph = PH[pi], start = c * CYCLE + PH_START[pi];
+      const dm = dancedMeasures(t);
+      const tau = Math.min(ph.dur, Math.max(0, dm - start));
+      const p = tau / ph.dur, pe = easeInOutSine(p);
+      const cy = this.cycle(c);
+      // same turning phase for every couple; during the comb they walk in promenade (no turning)
+      const phi = ph.promenade ? 0 : -2 * Math.PI * dm;
+      const n = this.n, s = cy.solo, figs = this.figs;
+      const poses = new Array(n);
+
+      // dancers waiting in the columns sway gently (meet + solo = 8 measures)
+      const waitFrac = ph.type === 'meet' ? tau / 8 : ph.type === 'solo' ? (2 + tau) / 8 : 0;
+      const sway = (pt, i) => {
+        const a = 0.018 * Math.sin(Math.PI * waitFrac), w = 2 * Math.PI * dm + i * 0.9;
+        return { x: pt.x + a * Math.cos(w), y: pt.y + a * Math.sin(w) };
+      };
+      // columns slide during measures 1–5 of the solo
+      const colShift = ph.type === 'solo' ? easeInOutSine(clamp01((tau - 1) / 4)) : 0;
+
+      for (let i = 0; i < n; i++) {
+        let P;
+        if (ph.type === 'hold') {
+          const ctr = slotPos(figs[ph.fig].slots[cy.A[ph.fig][i]], p);
+          const h = holdPose(ctr.x, ctr.y, phi);
+          P = pose(h.gx, h.gy, h.lx, h.ly, 1);
+        } else if (ph.type === 'move') {
+          const a = slotPos(figs[ph.fig].slots[cy.A[ph.fig][i]], 1);
+          const b = slotPos(figs[ph.fig1].slots[this.figAssign(cy, ph.fig1, ph.wrap)[i]], 0);
+          const h = holdPose(lerp(a.x, b.x, pe), lerp(a.y, b.y, pe), phi);
+          P = pose(h.gx, h.gy, h.lx, h.ly, 1);
+        } else if (ph.type === 'split') {
+          const h = holdPose(cy.rc[i].x, cy.rc[i].y, phi);
+          const G = cy.gEnd[i], L = cy.lEnd[i];
+          P = pose(lerp(h.gx, G.x, pe), lerp(h.gy, G.y, pe), lerp(h.lx, L.x, pe), lerp(h.ly, L.y, pe), 1 - smooth(p / 0.3));
+        } else if (ph.type === 'meet' || ph.type === 'solo') {
+          if (i === s) {
+            if (ph.type === 'meet') {
+              const G = cy.gEnd[i];
+              const h = closeIn(cy.c0.x, cy.c0.y, dist(G, cy.c0), Math.atan2(G.y - cy.c0.y, G.x - cy.c0.x), phi, pe);
+              P = pose(h.gx, h.gy, h.lx, h.ly, smooth((p - 0.55) / 0.45));
+            } else {
+              const th = 2 * Math.PI * pe, R = 0.3;   // figure-eight around the middle of the rectangle
+              const h = holdPose(cy.c0.x + R * Math.sin(th), cy.c0.y + R * 0.55 * Math.sin(th) * Math.cos(th), phi);
+              P = pose(h.gx, h.gy, h.lx, h.ly, 1);
+            }
+          } else {
+            const G = sway(shiftMen(cy.gEnd[i], colShift), i), L = sway(shiftLadies(cy.lEnd[i], colShift), i + 7);
+            P = pose(G.x, G.y, L.x, L.y, 0);
+          }
+        } else if (ph.type === 'gather') {
+          const q = this.circleSpot(cy, i);
+          if (i === s) {
+            const h = holdPose(lerp(cy.c0.x, q.x, pe), lerp(cy.c0.y, q.y, pe), phi);
+            P = pose(h.gx, h.gy, h.lx, h.ly, 1);
+          } else {
+            const G = cy.gEnd2[i], L = cy.lEnd2[i];
+            P = pose(lerp(G.x, q.x - CFG.sepX, pe), lerp(G.y, q.y, pe), lerp(L.x, q.x + CFG.sepX, pe), lerp(L.y, q.y, pe), 0);
+          }
+        } else if (ph.type === 'pair') {
+          const q = this.circleSpot(cy, i);
+          if (i === s) { const h = holdPose(q.x, q.y, phi); P = pose(h.gx, h.gy, h.lx, h.ly, 1); }
+          else {
+            const h = closeIn(q.x, q.y, CFG.sepX, Math.PI, phi, pe);
+            P = pose(h.gx, h.gy, h.lx, h.ly, smooth((p - 0.25) / 0.75));
+          }
+        }
+        poses[i] = P;
+      }
+
+      // guides
+      const guides = [];
+      const rectG = figs[RECT].guide, circG = figs[CIRCLE].guide;
+      if (ph.type === 'hold') guides.push([figs[ph.fig].guide, 1]);
+      else if (ph.type === 'move') guides.push([figs[ph.fig].guide, 1 - p], [figs[ph.fig1].guide, p]);
+      else if (ph.type === 'split') guides.push([rectG, 1 - 0.6 * p], [colGuide(0), p]);
+      else if (ph.type === 'meet') guides.push([rectG, 0.4], [colGuide(0), 1]);
+      else if (ph.type === 'solo') guides.push([rectG, 0.4 * (1 - p)], [colGuide(colShift), 1]);
+      else if (ph.type === 'gather') guides.push([circG, p], [colGuide(1), 1 - p]);
+      else guides.push([circG, 1]);
+
+      // arrows: moving phases show their own moves (fading out); static phases preview the next move
+      let arrows = this.phaseArrows(ph, cy), aAlpha = arrows.length ? 1 - Math.pow(p, 3) : 0;
+      if (!arrows.length && pi < PH.length - 1) {
+        const nx = this.phaseArrows(PH[pi + 1], cy);
+        if (nx.length) { arrows = nx; aAlpha = clamp01((tau - (ph.dur - CFG.previewMeasures)) / CFG.previewMeasures); }
+      }
+
+      const spot = ph.type === 'meet' ? smooth(p) : ph.type === 'solo' ? 1 : ph.type === 'gather' ? 1 - smooth(p) : 0;
+      return { c, pi, ph, p, tau, cy, poses, guides, arrows, aAlpha, spot,
+        cardFrac: clamp01((local - CARD_START[ph.card]) / (CARD_END[ph.card] - CARD_START[ph.card])) };
+    }
+
+    sampleTrails(t) {
+      const { poses } = this.frame(t);
+      for (let i = 0; i < this.n; i++) {
+        const tr = this.trails[i], last = tr[tr.length - 1];
+        if (!last || t - last.t >= CFG.trailStep) tr.push({ t, gx: poses[i].gx, gy: poses[i].gy, lx: poses[i].lx, ly: poses[i].ly });
+        while (tr.length && t - tr[0].t > CFG.trailWindow) tr.shift();
+      }
+    }
+    clearTrails() { this.trails.forEach(tr => (tr.length = 0)); }
+
+    resize() {
+      const r = this.canvas.parentElement.getBoundingClientRect();
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
+      this.canvas.width = Math.round(this.w * this.dpr);
+      this.canvas.height = Math.round(this.h * this.dpr);
+      this.draw(this.curT());
+    }
+
+    draw(t) {
+      const ctx = this.ctx, w = this.w, h = this.h;
+      if (!w || !h) return;
+      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const s = Math.min(w / 2.95, h / 3.02);
+      const ox = w / 2, oy = h / 2 - 0.06 * s;
+      const X = x => ox + x * s, Y = y => oy - y * s;
+      const F = this.frame(t);
+
+      drawFloor(ctx, X, Y, s, true);
+
+      // spotlight on the soloists
+      if (F.spot > 0.01) {
+        const sp = F.poses[F.cy.solo];
+        const g = ctx.createRadialGradient(X(sp.cx), Y(sp.cy), 0, X(sp.cx), Y(sp.cy), s * 0.55);
+        g.addColorStop(0, `rgba(254,91,158,${0.22 * F.spot})`);
+        g.addColorStop(1, 'rgba(254,91,158,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(X(sp.cx), Y(sp.cy), s * 0.55, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // guides
+      ctx.lineWidth = 1.5; ctx.setLineDash([7, 7]);
+      for (const [g, a] of F.guides) {
+        if (a < 0.01) continue;
+        ctx.strokeStyle = this.theme.track(0.65 * a);
+        drawGuide(ctx, g, X, Y, s);
+        if (g.type === 'columns') {
+          const b = columnBoxes(g.v);
+          const fs = Math.max(11, Math.round(s * 0.058));
+          ctx.font = `italic 600 ${Math.round(fs * 1.1)}px "Cormorant Garamond", "Playfair Display", Georgia, serif`;
+          ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
+          ctx.fillStyle = `rgba(${COL.g},${a})`;
+          ctx.fillText('Кавалеры', X(b.men.x), Y(b.men.top) - 3);
+          ctx.textBaseline = 'top'; ctx.textAlign = 'right';
+          ctx.fillStyle = `rgba(${COL.l},${a})`;
+          ctx.fillText('Дамы', X(b.ladies.x + b.ladies.w), Y(b.ladies.top - b.ladies.h) + 3);
+        }
+      }
+      ctx.setLineDash([]);
+
+      // arrows + ghost target spots
+      if (state.arrows && F.aAlpha > 0.01) {
+        const a = F.aAlpha;
+        const head = Math.max(7, s * 0.045);
+        for (const ar of F.arrows) {
+          const gr = s * (ar.col === 'c' ? CFG.partnerDist + CFG.dancerRadius : CFG.soloRadius);
+          const x1 = X(ar.a.x), y1 = Y(ar.a.y), x2 = X(ar.b.x), y2 = Y(ar.b.y);
+          ctx.lineWidth = ar.col === 'c' ? 1.6 : 1.3;
+          ctx.setLineDash([3, 4]);
+          ctx.strokeStyle = `rgba(${COL[ar.col]},${0.5 * a})`;
+          ctx.beginPath(); ctx.arc(x2, y2, gr, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          const L = Math.hypot(x2 - x1, y2 - y1);
+          if (L > gr * 1.2) {
+            ctx.strokeStyle = `rgba(${COL[ar.col]},${0.7 * a})`;
+            ctx.fillStyle = `rgba(${COL[ar.col]},${0.85 * a})`;
+            if (ar.ctrl) {
+              const cxp = X(ar.ctrl.x), cyp = Y(ar.ctrl.y);
+              const tl = Math.hypot(x2 - cxp, y2 - cyp) || 1;
+              curvedArrow(ctx, x1, y1, cxp, cyp, x2 - (x2 - cxp) / tl * gr, y2 - (y2 - cyp) / tl * gr, head);
+            } else {
+              const ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+              arrow(ctx, x1, y1, x2 - ux * gr, y2 - uy * gr, head);
+            }
+          }
+        }
+      }
+
+      if (state.trails) this.drawTrails(ctx, X, Y);
+
+      // dancers
+      const rise = riseFall(t);
+      const holdR = s * CFG.dancerRadius * (0.92 + 0.16 * rise);
+      const sepR = s * CFG.soloRadius;
+      const badge = Math.max(8, s * 0.05);
+      const numFont = Math.max(11, Math.round(s * 0.062));
+      const soloFont = Math.max(10, Math.round(s * 0.058));
+      for (let i = 0; i < this.n; i++) {
+        const P = F.poses[i], k = P.paired;
+        const gX = X(P.gx), gY = Y(P.gy), lX = X(P.lx), lY = Y(P.ly), cX = X(P.cx), cY = Y(P.cy);
+        const rr = lerp(sepR, holdR, k);
+        if (k > 0.02) {
+          ctx.fillStyle = `rgba(190,80,120,${(0.2 - 0.07 * rise) * k})`;
+          ctx.beginPath();
+          ctx.ellipse(cX, cY + rr * 0.5, s * (CFG.partnerDist + CFG.dancerRadius) * (1.05 - 0.1 * rise), rr * 0.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = `rgba(110,26,63,${0.55 * k})`;
+          ctx.lineWidth = Math.max(2, rr * 0.28); ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(gX, gY); ctx.lineTo(lX, lY); ctx.stroke();
+        }
+        if (i === F.cy.solo && F.spot > 0.01) {
+          ctx.strokeStyle = `rgba(254,91,158,${0.9 * F.spot})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(cX, cY, s * 0.17, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.lineWidth = 1.5;
+        ctx.fillStyle = '#35609a'; ctx.strokeStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(gX, gY, rr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fe5b9e'; ctx.strokeStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(lX, lY, rr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const soloA = 1 - smooth(k / 0.45), badgeA = smooth((k - 0.45) / 0.55);
+        if (soloA > 0.02) {     // walking alone: couple number inside each dancer
+          ctx.globalAlpha = soloA;
+          ctx.font = `700 ${soloFont}px system-ui, sans-serif`;
+          ctx.fillStyle = '#fff';
+          ctx.fillText(String(i + 1), gX, gY + 0.5);
+          ctx.fillText(String(i + 1), lX, lY + 0.5);
+          ctx.globalAlpha = 1;
+        }
+        if (badgeA > 0.02) {     // in hold: number badge at the couple's centre
+          ctx.globalAlpha = badgeA;
+          ctx.fillStyle = i === 0 ? '#fe5b9e' : 'rgba(255,255,255,0.96)';
+          ctx.strokeStyle = i === 0 ? '#fe5b9e' : '#ff99c1';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(cX, cY, badge, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.font = `700 ${numFont}px system-ui, sans-serif`;
+          ctx.fillStyle = i === 0 ? '#ffffff' : '#8a2f55';
+          ctx.fillText(String(i + 1), cX, cY + 0.5);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      this.updateText(F);
+    }
+
+    drawTrails(ctx, X, Y) {
+      const buckets = 6;
+      ctx.lineWidth = 1.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const key of ['g', 'l']) {
+        const xk = key + 'x', yk = key + 'y';
+        for (let b = 0; b < buckets; b++) {
+          ctx.strokeStyle = `rgba(${COL[key]},${(0.05 + 0.4 * (b + 1) / buckets).toFixed(3)})`;
+          ctx.beginPath();
+          for (const tr of this.trails) {
+            const len = tr.length;
+            if (len < 2) continue;
+            const from = Math.floor(len * b / buckets), to = Math.min(len - 1, Math.ceil(len * (b + 1) / buckets));
+            ctx.moveTo(X(tr[from][xk]), Y(tr[from][yk]));
+            for (let k = from + 1; k <= to; k++) ctx.lineTo(X(tr[k][xk]), Y(tr[k][yk]));
+          }
+          ctx.stroke();
+        }
+      }
+    }
+
+    texts(ph, cy) {
+      const s = cy.solo + 1, f = this.figs;
+      const cols = this.n - 1 > COL_LEN ? `${COL_LEN} + ${this.n - 1 - COL_LEN}` : `${this.n - 1}`;
+      switch (ph.type) {
+        case 'split': return ['Расход · кавалеры влево, дамы вправо',
+          `Пары отпускают друг друга: кавалеры встают в две колонны (${cols}) слева вверху, дамы — в две колонны (${cols}) справа внизу. Пара ${s} из центра тоже расходится.`];
+        case 'meet': return ['Встреча в центре',
+          `Кавалер и дама пары ${s} разворачиваются и встречаются в середине прямоугольника.`];
+        case 'solo': return [`Соло · пара ${s} · колонны меняют углы`,
+          `Пара ${s} танцует одна в центре. В это время колонны кавалеров съезжают в левый нижний угол, а колонны дам — в правый верхний.`];
+        case 'gather': return ['Все в один круг',
+          `Все пары, вместе с парой ${s}, сходятся в один большой круг: кавалер и дама идут к своему общему месту.`];
+        case 'pair': return ['Снова в пары — уже в круге',
+          'Партнёры встречаются на круге, встают в позицию и танцуют дальше.'];
+        case 'move':
+          if (ph.fig1 === COMB0) return ['Построение · линия наверху и две колонны по бокам',
+            `${pairs(this.n - 10)} с верха круга встают в линию у задней стены, 5 пар слева и 5 справа — в две колонны со сдвигом на полшага.`];
+          if (ph.fig1 === COMB1) return ['Расчёска · верх ↑ · левые → вправо · правые → влево',
+            'Всё одновременно: верхняя линия уходит вверх, левая колонна идёт вправо, правая — влево, и они проходят друг сквозь друга, как зубья расчёски (позиция «променад», без вращения).'];
+          if (f[ph.fig1].moveTitle) return [f[ph.fig1].moveTitle, f[ph.fig1].moveDesc];
+          return [`Переход · ${f[ph.fig].name} → ${f[ph.fig1].name}`,
+          'Каждая пара идёт к ближайшему свободному месту следующей фигуры — стрелки показывают, кто куда.'];
+        default:
+          if (ph.again) return ['Круг · все вместе', f[CIRCLE].desc];
+          return [`Фигура · ${f[ph.fig].name}`, f[ph.fig].desc];
+      }
+    }
+
+    updateText(F) {
+      const key = `${F.c}|${F.pi}`;
+      if (key !== this.lastKey) {
+        this.lastKey = key;
+        const [title, desc] = this.texts(F.ph, F.cy);
+        this.figEl.textContent = title;
+        this.descEl.textContent = desc;
+        this.cards.forEach((card, i) => {
+          card.classList.toggle('active', i === F.ph.card);
+          if (i !== F.ph.card) card.bar.style.width = '0';
+        });
+        if (F.c !== this.thumbCycle) this.drawThumbs(F.c);
+      }
+      this.cards[F.ph.card].bar.style.width = (F.cardFrac * 100).toFixed(1) + '%';
+    }
+
+    // ----- storyboard of schemes -----
+    buildStory(el) {
+      this.cards = CARDS.map((name, k) => {
+        const card = document.createElement('button');
+        card.className = 'card'; card.type = 'button';
+        card.title = `Перейти к части ${k + 1}: ${name}`;
+        const cv = document.createElement('canvas');
+        const cap = document.createElement('div');
+        cap.className = 'cap'; cap.textContent = `${k + 1}. ${name}`;
+        const bar = document.createElement('div'); bar.className = 'bar';
+        const bi = document.createElement('i'); bar.appendChild(bi);
+        card.append(cv, cap, bar);
+        card.addEventListener('click', () => jumpToCard(k));
+        el.appendChild(card);
+        card.cv = cv; card.bar = bi;
+        return card;
+      });
+      // the choreography continues later
+      const wip = document.createElement('div');
+      wip.className = 'card wip';
+      wip.setAttribute('aria-label', 'В разработке, продолжение следует');
+      wip.innerHTML = `<div class="wip-ico"></div><div class="cap">${CARDS.length + 1}. В разработке</div><div class="wip-sub">продолжение следует</div>`;
+      el.appendChild(wip);
+    }
+
+    drawThumbs(c) {
+      this.thumbCycle = c;
+      const cy = this.cycle(c), n = this.n, figs = this.figs;
+      const others = [...Array(n).keys()].filter(i => i !== cy.solo);
+      this.cards.forEach((card, ci) => {
+        const cv = card.cv, r = cv.getBoundingClientRect();
+        if (!r.width) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+        const ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, r.width, r.height);
+        const s = Math.min(r.width / 2.95, r.height / 2.7);
+        const X = x => r.width / 2 + x * s, Y = y => r.height / 2 - y * s;
+        drawFloor(ctx, X, Y, s, false);
+
+        const T = { guides: [], grey: [], arrows: [], couples: [], indiv: [], path: null };
+        if (ci === 0) {
+          T.guides.push(figs[RECT].guide);
+          cy.rc.forEach((p, i) => T.couples.push({ ...p, i }));
+        } else if (ci === 1) {
+          T.guides.push(figs[RECT].guide, colGuide(0));
+          T.grey = cy.rc;
+          T.arrows = this.phaseArrows(PH[1], cy);
+          for (let i = 0; i < n; i++) T.indiv.push({ ...cy.gEnd[i], col: 'g' }, { ...cy.lEnd[i], col: 'l' });
+        } else if (ci === 2) {
+          T.guides.push(colGuide(1));
+          T.arrows = this.phaseArrows({ type: 'solo' }, cy);
+          others.forEach(i => T.indiv.push({ ...cy.gEnd2[i], col: 'g' }, { ...cy.lEnd2[i], col: 'l' }));
+          T.couples.push({ ...cy.c0, i: cy.solo, gold: true });
+          T.path = cy.c0;
+        } else if (ci === 3) {
+          T.guides.push(figs[CIRCLE].guide);
+          others.forEach(i => T.grey.push(cy.gEnd2[i], cy.lEnd2[i]));
+          T.arrows = this.phaseArrows({ type: 'gather' }, cy);
+          for (let i = 0; i < n; i++) T.couples.push({ ...this.circleSpot(cy, i), i });
+        } else {
+          const ph = PH.find(p => p.type === 'move' && p.card === ci && p.promenade) || PH.find(p => p.type === 'move' && p.card === ci);
+          T.guides.push(figs[ph.fig1].guide);
+          T.grey = cy.A[ph.fig].map(sl => slotPos(figs[ph.fig].slots[sl], 1));
+          T.arrows = this.phaseArrows(ph, cy);
+          cy.A[ph.fig1].forEach((sl, i) => T.couples.push({ ...slotPos(figs[ph.fig1].slots[sl], 0), i }));
+        }
+
+        ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+        ctx.strokeStyle = this.theme.track(0.45);
+        for (const g of T.guides) drawGuide(ctx, g, X, Y, s);
+        if (T.path) {
+          ctx.strokeStyle = 'rgba(205,70,125,0.6)';
+          ctx.beginPath();
+          for (let j = 0; j <= 48; j++) {
+            const th = 2 * Math.PI * j / 48;
+            const x = X(T.path.x + 0.3 * Math.sin(th)), y = Y(T.path.y + 0.165 * Math.sin(th) * Math.cos(th));
+            j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(138,47,85,0.3)';
+        for (const g of T.grey) { ctx.beginPath(); ctx.arc(X(g.x), Y(g.y), 1.6, 0, Math.PI * 2); ctx.fill(); }
+        ctx.lineWidth = 0.8;
+        for (const a of T.arrows) {
+          ctx.strokeStyle = `rgba(${COL[a.col]},0.6)`; ctx.fillStyle = `rgba(${COL[a.col]},0.75)`;
+          arrow(ctx, X(a.a.x), Y(a.a.y), X(a.b.x), Y(a.b.y), 3.5);
+        }
+        for (const d of T.indiv) {
+          ctx.fillStyle = `rgb(${COL[d.col]})`;
+          ctx.beginPath(); ctx.arc(X(d.x), Y(d.y), 1.9, 0, Math.PI * 2); ctx.fill();
+        }
+        for (const cpl of T.couples) {
+          const x = X(cpl.x), y = Y(cpl.y);
+          ctx.fillStyle = '#35609a'; ctx.beginPath(); ctx.arc(x - 1.7, y, 2.1, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fe5b9e'; ctx.beginPath(); ctx.arc(x + 1.7, y, 2.1, 0, Math.PI * 2); ctx.fill();
+          if (cpl.i === 0 || cpl.gold) {
+            ctx.strokeStyle = '#fe5b9e'; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.arc(x, y, 4.8, 0, Math.PI * 2); ctx.stroke();
+          }
+        }
+      });
+    }
+  }
+
+  // ================= Wedge → circles: variations =================
+  const WX_PH = [
+    { type: 'wedge', dur: 4 },
+    { type: 'exit', dur: 6 },
+    { type: 'ring', dur: 6 },
+    { type: 'back', dur: 6 },
+  ];
+  const WX_START = [];
+  let WX_CYCLE = 0;
+  for (const p of WX_PH) { WX_START.push(WX_CYCLE); WX_CYCLE += p.dur; }
+  const WX_SPREAD = 0.35;   // how much of a transition is used to stagger the couples
+  const WX_BULGE = 0.2;     // how much the paths bow outwards
+
+  function ringSlotPos(sl, frac) {
+    const a = sl.a + sl.dir * sl.trav * frac;
+    return { x: sl.cx + sl.r * Math.cos(a), y: sl.cy + sl.r * Math.sin(a) };
+  }
+
+  // Couple i starts on wedge spot i (odd count: 1 = tip; even: 1 & 2 = lead pair; then left/right alternately).
+  function buildWedgeVariants(n, wslots) {
+    const odd = n % 2 === 1, k = Math.floor(n / 2);
+    const W = wslots.map(s => ({ x: s.x, y: s.y }));
+    const info = W.map((_, i) => {
+      if (odd && i === 0) return { side: 0, j: -1 };
+      const idx = odd ? i - 1 : i;
+      return { side: idx % 2 === 0 ? -1 : 1, j: Math.floor(idx / 2) };
+    });
+    const all = [...Array(n).keys()];
+    const front = all.filter(i => info[i].j < 2);                 // tip + first two couples of each arm
+    const leftRest = all.filter(i => info[i].side === -1 && info[i].j >= 2);
+    const rightRest = all.filter(i => info[i].side === 1 && info[i].j >= 2);
+    const centre = odd ? [0] : all.filter(i => info[i].j === 0);
+    const jn = f => (f.j + 1) / k;                                // 0 at the tip … 1 at the arm ends
+
+    function make(name, short, desc, groups, delay) {
+      const slots = new Array(n), rings = [];
+      for (const g of groups) {
+        const m = g.members.length;
+        // even count → spots symmetric around the front (no spot exactly at the bottom)
+        const start = g.start !== undefined ? g.start : -Math.PI / 2 + (m % 2 === 0 ? Math.PI / m : 0);
+        const pos = [];
+        for (let q = 0; q < m; q++) pos.push({ cx: g.cx, cy: g.cy, r: g.r, a: start + q * 2 * Math.PI / m, dir: g.dir, trav: 2 * Math.PI / m });
+        const as = hungarian(g.members.map(i => pos.map(p => dist(W[i], ringSlotPos(p, 0)))));
+        g.members.forEach((i, j) => { slots[i] = pos[as[j]]; });
+        rings.push({ cx: g.cx, cy: g.cy, r: g.r });
+      }
+      return { name, short, desc, W, slots, rings, delay: all.map(i => clamp01(delay(info[i]))) };
+    }
+
+    return [
+      make('Один большой круг', 'Большой круг',
+        `Сначала раскрываются концы крыльев, и клин превращается в один большой круг; ${odd ? 'пара с вершины замыкает' : 'ведущие пары замыкают'} его спереди.`,
+        [{ cx: 0, cy: 0, r: 1.05, dir: 1, members: all }],
+        f => f.side === 0 ? 1 : 1 - jn(f)),
+      make('Круг в круге', 'Круг в круге',
+        `${odd ? 'Вершина и первые две' : 'Первые две'} пары каждого крыла заворачиваются внутрь, в маленький круг (${pairs(front.length)}); остальные ${pairs(n - front.length)} встают вокруг. Круги вращаются в разные стороны.`,
+        [{ cx: 0, cy: 0, r: 0.42, dir: -1, members: front, start: odd ? -Math.PI / 2 : -Math.PI / 2 + Math.PI / 4 },
+         { cx: 0, cy: 0, r: 1.08, dir: 1, members: all.filter(i => !front.includes(i)), start: -Math.PI / 2 + Math.PI / (n - front.length) }],
+        f => f.side === 0 ? 0 : jn(f)),
+      make('Два круга рядом', 'Два круга рядом',
+        odd ? `Каждое крыло уходит в свою сторону и замыкается в круг из ${k} пар; пара с вершины остаётся посередине между ними. Круги вращаются навстречу друг другу.`
+            : `Каждое крыло уходит в свою сторону и замыкается в круг из ${k} пар. Круги вращаются навстречу друг другу.`,
+        [{ cx: -0.7, cy: 0.05, r: 0.5, dir: 1, members: all.filter(i => info[i].side === -1) },
+         { cx: 0.7, cy: 0.05, r: 0.5, dir: -1, members: all.filter(i => info[i].side === 1) },
+         ...(odd ? [{ cx: 0, cy: -0.3, r: 0, dir: 0, members: [0] }] : [])],
+        f => f.side === 0 ? 0 : jn(f)),
+      make('Три круга', 'Три круга',
+        `Клин распадается на три маленьких круга: передняя группа (${pairs(front.length)}) остаётся ближе к зрителям, а задние половины крыльев (${leftRest.length} + ${rightRest.length}) встают каждая в свой круг сзади.`,
+        [{ cx: 0, cy: -0.52, r: 0.38, dir: 1, members: front, start: odd ? -Math.PI / 2 : -Math.PI / 2 + Math.PI / 4 },
+         { cx: -0.64, cy: 0.5, r: 0.38, dir: -1, members: leftRest },
+         { cx: 0.64, cy: 0.5, r: 0.38, dir: 1, members: rightRest }],
+        f => f.j < 2 ? 0.2 * Math.max(0, f.j + 1) / 2 : 0.5 + 0.5 * (f.j - 2) / Math.max(1, k - 3)),
+      make('Кольцо вокруг центра', 'Кольцо + центр',
+        odd ? `Пара с вершины уходит прямо в центр зала, а остальные ${pairs(n - 1)} смыкают вокруг неё кольцо.`
+            : `Две ведущие пары уходят в центр и кружатся друг вокруг друга, а остальные ${pairs(n - 2)} смыкают вокруг них кольцо.`,
+        [{ cx: 0, cy: 0, r: odd ? 0 : 0.17, dir: odd ? 0 : 1, members: centre, start: 0 },
+         { cx: 0, cy: 0, r: 1.05, dir: 1, members: all.filter(i => !centre.includes(i)) }],
+        f => centre.length === 1 ? (f.side === 0 ? 0 : 0.2 + 0.8 * jn(f)) : (f.j === 0 ? 0 : 0.2 + 0.8 * jn(f))),
+    ];
+  }
+  const WX_COUNT = 5;
+
+  class WedgeExit extends Formation {
+    get variants() { return this._variants || (this._variants = buildWedgeVariants(this.n, this.figs[WEDGE].slots)); }
+    get V() { return this.variants[state.variant]; }
+    curT() { return state.t2; }
+
+    moveArrows(back) {
+      const V = this.V;
+      return V.W.map((w, i) => {
+        const a = back ? ringSlotPos(V.slots[i], 1) : w, b = back ? w : ringSlotPos(V.slots[i], 0);
+        return { a, b, ctrl: bowCtrl(a, b, WX_BULGE), col: 'c' };
+      });
+    }
+
+    frame(t) {
+      const V = this.V, n = this.n;
+      const c = Math.floor(t / WX_CYCLE), local = t - c * WX_CYCLE;
+      let pi = 0;
+      while (pi < WX_PH.length - 1 && local >= WX_START[pi + 1]) pi++;
+      const ph = WX_PH[pi], start = c * WX_CYCLE + WX_START[pi];
+      const dm = dancedMeasures(t);
+      const tau = Math.min(ph.dur, Math.max(0, dm - start));
+      const p = tau / ph.dur;
+      const phi = -2 * Math.PI * dm;
+      const poses = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const W = V.W[i], S0 = ringSlotPos(V.slots[i], 0), S1 = ringSlotPos(V.slots[i], 1);
+        let ctr;
+        if (ph.type === 'wedge') ctr = W;
+        else if (ph.type === 'ring') ctr = ringSlotPos(V.slots[i], p);
+        else {
+          const back = ph.type === 'back';
+          const d = (back ? 1 - V.delay[i] : V.delay[i]) * WX_SPREAD;
+          const q = easeInOutSine(clamp01((p - d) / (1 - WX_SPREAD)));
+          const a = back ? S1 : W, b = back ? W : S0;
+          ctr = bez(a, bowCtrl(a, b, WX_BULGE), b, q);
+        }
+        const h = holdPose(ctr.x, ctr.y, phi);
+        poses[i] = pose(h.gx, h.gy, h.lx, h.ly, 1);
+      }
+      const wedgeG = this.figs[WEDGE].guide, ringsG = { type: 'rings', rings: V.rings };
+      const guides = ph.type === 'wedge' ? [[wedgeG, 1]]
+        : ph.type === 'exit' ? [[wedgeG, 1 - p], [ringsG, p]]
+        : ph.type === 'ring' ? [[ringsG, 1]]
+        : [[ringsG, 1 - p], [wedgeG, p]];
+      let arrows, aAlpha;
+      const preview = clamp01((tau - (ph.dur - CFG.previewMeasures)) / CFG.previewMeasures);
+      if (ph.type === 'wedge') { arrows = this.moveArrows(false); aAlpha = preview; }
+      else if (ph.type === 'exit') { arrows = this.moveArrows(false); aAlpha = 1 - Math.pow(p, 3); }
+      else if (ph.type === 'ring') { arrows = this.moveArrows(true); aAlpha = preview; }
+      else { arrows = this.moveArrows(true); aAlpha = 1 - Math.pow(p, 3); }
+      return { c, pi, ph, p, tau, cy: { solo: -1 }, poses, guides, arrows, aAlpha, spot: 0, cardFrac: local / WX_CYCLE };
+    }
+
+    updateText(F) {
+      const V = this.V;
+      const key = `${state.variant}|${F.pi}`;
+      if (key !== this.lastKey) {
+        this.lastKey = key;
+        const titles = {
+          wedge: `Клин · вариант ${state.variant + 1}: ${V.name}`,
+          exit: `Выход · клин → ${V.name}`,
+          ring: V.name,
+          back: `Обратно в клин`,
+        };
+        this.figEl.textContent = titles[F.ph.type];
+        this.descEl.textContent = F.ph.type === 'back'
+          ? 'Пары возвращаются в клин по своим дугам — первыми идут те, кто выходил последним.'
+          : V.desc;
+        this.cards.forEach((card, i) => {
+          card.classList.toggle('active', i === state.variant);
+          if (i !== state.variant) card.bar.style.width = '0';
+        });
+      }
+      this.cards[state.variant].bar.style.width = (F.cardFrac * 100).toFixed(1) + '%';
+    }
+
+    buildStory(el) {
+      this.cards = this.variants.map((v, k) => {
+        const card = document.createElement('button');
+        card.className = 'card'; card.type = 'button';
+        card.title = `Вариант ${k + 1}: ${v.name}`;
+        const cv = document.createElement('canvas');
+        const cap = document.createElement('div');
+        cap.className = 'cap'; cap.textContent = `${k + 1}. ${v.short}`;
+        const bar = document.createElement('div'); bar.className = 'bar';
+        const bi = document.createElement('i'); bar.appendChild(bi);
+        card.append(cv, cap, bar);
+        card.addEventListener('click', () => selectVariant(k));
+        el.appendChild(card);
+        card.cv = cv; card.bar = bi;
+        return card;
+      });
+    }
+
+    drawThumbs() {
+      this.cards.forEach((card, k) => {
+        const V = this.variants[k];
+        const cv = card.cv, r = cv.getBoundingClientRect();
+        if (!r.width) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+        const ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, r.width, r.height);
+        const s = Math.min(r.width / 2.95, r.height / 2.7);
+        const X = x => r.width / 2 + x * s, Y = y => r.height / 2 - y * s;
+        drawFloor(ctx, X, Y, s, false);
+        ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+        ctx.strokeStyle = this.theme.track(0.45);
+        drawGuide(ctx, { type: 'rings', rings: V.rings }, X, Y, s);
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(138,47,85,0.3)';
+        for (const w of V.W) { ctx.beginPath(); ctx.arc(X(w.x), Y(w.y), 1.6, 0, Math.PI * 2); ctx.fill(); }
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = 'rgba(205,70,125,0.6)'; ctx.fillStyle = 'rgba(205,70,125,0.75)';
+        V.W.forEach((w, i) => {
+          const b = ringSlotPos(V.slots[i], 0), c = bowCtrl(w, b, WX_BULGE);
+          curvedArrow(ctx, X(w.x), Y(w.y), X(c.x), Y(c.y), X(b.x), Y(b.y), 3.5);
+        });
+        V.W.forEach((_, i) => {
+          const p = ringSlotPos(V.slots[i], 0), x = X(p.x), y = Y(p.y);
+          ctx.fillStyle = '#35609a'; ctx.beginPath(); ctx.arc(x - 1.7, y, 2.1, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fe5b9e'; ctx.beginPath(); ctx.arc(x + 1.7, y, 2.1, 0, Math.PI * 2); ctx.fill();
+          if (i === 0) { ctx.strokeStyle = '#fe5b9e'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(x, y, 4.8, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(205,70,125,0.6)'; }
+        });
+      });
+    }
+  }
+
+  // ================= Setup =================
+  const COUNTS = [13];
+  const THEMES = {
+    15: { track: a => `rgba(254,91,158,${a})` },
+    14: { track: a => `rgba(255,153,193,${a})` },
+    13: { track: a => `rgba(214,80,135,${a})` },
+  };
+  const VIEW_LABEL = { main: 'Весь номер', wedge: 'Выход из клина в круги' };
+  const stageArea = document.getElementById('stageArea');
+  const sections = {}, forms = { main: {}, wedge: {} };
+  for (const n of COUNTS) {
+    for (const view of ['main']) {
+      const sec = document.createElement('section');
+      sec.className = `half n${n}`;
+      sec.hidden = false;
+      sec.setAttribute('aria-label', `${VIEW_LABEL[view]}, ${n} пар`);
+      sec.innerHTML = `
+        <h2><span class="dot"></span>Вальс — ${n} пар</h2>
+        <div class="stage"><canvas></canvas></div>
+        <div class="info">
+          <div class="counter"><b>${n}</b> пар<span class="sep">·</span>${2 * n} ${plural(2 * n, 'танцор', 'танцора', 'танцоров')}</div>
+          <div class="figure-line"></div>
+          <p class="desc"></p>
+        </div>
+        <div class="story${view === 'wedge' ? ' v5' : ''}"></div>`;
+      stageArea.appendChild(sec);
+      sections[`${n}|${view}`] = sec;
+      const Cls = view === 'main' ? Formation : WedgeExit;
+      forms[view][n] = new Cls(n, sec.querySelector('canvas'), sec.querySelector('.story'),
+        sec.querySelector('.figure-line'), sec.querySelector('.desc'), THEMES[n]);
+    }
+  }
+  const formations = COUNTS.map(n => forms.main[n]);
+  const wedgeForms = [];
+  const activeForms = () => [forms[state.view][state.n]];
+  const curT = () => state.view === 'main' ? state.t : state.t2;
+
+  // ================= UI =================
+  const btnPlay = document.getElementById('btnPlay');
+  const btnPrev = document.getElementById('btnPrev'), btnNext = document.getElementById('btnNext');
+  const speedBtns = [...document.querySelectorAll('[data-speed]')];
+  const beatEls = [0, 1, 2].map(i => document.getElementById('b' + i));
+  const measureEl = document.getElementById('measure');
+
+  function setPlaying(p) {
+    state.playing = p;
+    btnPlay.textContent = p ? '⏸ Пауза' : '▶ Играть';
+    btnPlay.setAttribute('aria-label', p ? 'Пауза' : 'Играть');
+  }
+  function jumpToCard(card, cycle) {
+    const c = cycle !== undefined ? cycle : Math.floor(state.t / CYCLE);
+    state.t = Math.max(0, c * CYCLE + CARD_START[card]);
+    formations.forEach(f => f.clearTrails());
+    renderAll();
+  }
+  function stepCard(dir) {
+    const c = Math.floor(state.t / CYCLE), local = state.t - c * CYCLE;
+    let pi = 0;
+    while (pi < PH.length - 1 && local >= PH_START[pi + 1]) pi++;
+    let card = PH[pi].card + dir, cc = c;
+    if (card >= CARDS.length) { card = 0; cc++; }
+    if (card < 0) { if (cc > 0) { card = CARDS.length - 1; cc--; } else card = 0; }
+    jumpToCard(card, cc);
+  }
+  function selectVariant(k) {
+    state.variant = (k + WX_COUNT) % WX_COUNT;
+    state.t2 = 0;
+    wedgeForms.forEach(f => { f.clearTrails(); f.lastKey = ''; });
+    renderAll();
+  }
+  function step(dir) { if (state.view === 'main') stepCard(dir); else selectVariant(state.variant + dir); }
+  const SUBTITLE = {
+    main: 'Прямоугольник 3×5 → расход в колонны → соло в центре → все в круг → расчёска → верх в центр → левые ↑, центр ← → верх в центр → одна колонна → два круга → … продолжение в разработке',
+    wedge: 'Пять способов выйти из клина и построить круги — выберите вариант под залом',
+  };
+  function show() {
+    for (const [key, sec] of Object.entries(sections)) sec.hidden = key !== `${state.n}|${state.view}`;
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.n === state.n)));
+    document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+    document.getElementById('subtitle').textContent = SUBTITLE[state.view];
+    btnPrev.textContent = state.view === 'main' ? '◀ Часть' : '◀ Вариант';
+    btnNext.textContent = state.view === 'main' ? 'Часть ▶' : 'Вариант ▶';
+    lastMeasure = -1;
+    const f = forms[state.view][state.n];
+    f.clearTrails();
+    requestAnimationFrame(() => { f.lastKey = ''; f.thumbCycle = -1; f.resize(); f.drawThumbs(Math.floor(state.t / CYCLE)); });
+  }
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { state.n = +b.dataset.n; show(); }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { state.view = b.dataset.view; show(); }));
+
+  btnPlay.addEventListener('click', () => setPlaying(!state.playing));
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (state.view === 'main') jumpToCard(0, 0); else selectVariant(state.variant);
+  });
+  btnPrev.addEventListener('click', () => step(-1));
+  btnNext.addEventListener('click', () => step(1));
+  speedBtns.forEach(b => b.addEventListener('click', () => {
+    state.speed = parseFloat(b.dataset.speed);
+    speedBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  document.getElementById('chkTrails').addEventListener('change', e => {
+    state.trails = e.target.checked;
+    if (!state.trails) [...formations, ...wedgeForms].forEach(f => f.clearTrails());
+    renderAll();
+  });
+  document.getElementById('chkArrows').addEventListener('change', e => { state.arrows = e.target.checked; renderAll(); });
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); setPlaying(!state.playing); }
+    if (e.code === 'ArrowRight') step(1);
+    if (e.code === 'ArrowLeft') step(-1);
+  });
+
+  let lastBeat = -1, lastMeasure = -1;
+  function updateHud(t) {
+    const m = Math.floor(t), beat = Math.min(2, Math.floor((t - m) * 3));
+    if (beat !== lastBeat) { beatEls.forEach((el, i) => el.classList.toggle('on', i === beat)); lastBeat = beat; }
+    if (m !== lastMeasure) { measureEl.textContent = `Такт ${m + 1}`; lastMeasure = m; }
+  }
+  function renderAll() { const t = curT(); activeForms().forEach(f => f.draw(t)); updateHud(t); }
+
+
+  // ================= Snow =================
+  class Snow {
+    constructor(cv, density, palette) {
+      this.cv = cv; this.ctx = cv.getContext('2d'); this.density = density; this.palette = palette;
+      this.flakes = []; this.t = 0;
+      new ResizeObserver(() => this.resize()).observe(cv);
+      this.resize();
+    }
+    resize() {
+      const r = this.cv.getBoundingClientRect();
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
+      this.cv.width = Math.round(this.w * this.dpr); this.cv.height = Math.round(this.h * this.dpr);
+      const n = Math.round(this.w * this.h / this.density);
+      while (this.flakes.length < n) this.flakes.push(this.spawn(true));
+      this.flakes.length = n;
+    }
+    spawn(anywhere) {
+      const star = Math.random() < 0.28;
+      return {
+        x: Math.random() * this.w, y: anywhere ? Math.random() * this.h : -10,
+        r: star ? 3 + Math.random() * 4 : 0.8 + Math.random() * 1.8,
+        vy: 14 + Math.random() * 26, sway: 8 + Math.random() * 16, ph: Math.random() * 6.28,
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .6, star,
+        col: this.palette[Math.floor(Math.random() * this.palette.length)],
+      };
+    }
+    step(dt) {
+      this.t += dt;
+      for (let i = 0; i < this.flakes.length; i++) {
+        const f = this.flakes[i];
+        f.y += f.vy * dt; f.rot += f.vr * dt;
+        if (f.y > this.h + 10) this.flakes[i] = this.spawn(false);
+      }
+    }
+    draw(clear = true) {
+      const c = this.ctx;
+      c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      if (clear) c.clearRect(0, 0, this.w, this.h);
+      for (const f of this.flakes) {
+        const x = f.x + Math.sin(this.t * 0.8 + f.ph) * f.sway, y = f.y;
+        if (!f.star) {
+          c.fillStyle = f.col; c.beginPath(); c.arc(x, y, f.r, 0, Math.PI * 2); c.fill();
+        } else {
+          c.strokeStyle = f.col; c.lineWidth = 1; c.lineCap = 'round';
+          c.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a = f.rot + k * Math.PI / 3, ex = x + f.r * Math.cos(a), ey = y + f.r * Math.sin(a);
+            c.moveTo(x, y); c.lineTo(ex, ey);
+            const bx = x + f.r * .55 * Math.cos(a), by = y + f.r * .55 * Math.sin(a);
+            for (const d of [-0.7, 0.7]) { c.moveTo(bx, by); c.lineTo(bx + f.r * .35 * Math.cos(a + d), by + f.r * .35 * Math.sin(a + d)); }
+          }
+          c.stroke();
+        }
+      }
+    }
+  }
+  const SNOW_COLS = ['rgba(255,255,255,0.95)', 'rgba(255,255,255,0.85)', 'rgba(140,205,242,0.85)', 'rgba(255,153,193,0.75)'];
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const snowBg = new Snow(document.getElementById('snowBg'), reduceMotion ? 60000 : 16000, SNOW_COLS);
+
+  // ================= Intro: a couple waltzing inside a snow globe =================
+  const intro = document.getElementById('intro');
+  const introCv = document.getElementById('introCv');
+  const introSnow = new Snow(introCv, reduceMotion ? 40000 : 9000, SNOW_COLS);
+  const introBeats = [...intro.querySelectorAll('.count span')];
+  let introOn = true, introT = 0, zoomT = -1;
+  const ZOOM_DUR = reduceMotion ? 0.01 : 1.9, FADE = 0.9, FADE_AT = 0.74;
+
+  const GOLD = (c, y0, y1) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#fbeab2'); g.addColorStop(.45, '#e2b95a'); g.addColorStop(1, '#a87b2c'); return g; };
+  // porcelain gentleman: dusty-blue tailcoat with gold trim
+  function drawGent(c, x, y, H) {
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    // legs
+    c.strokeStyle = '#3f5f8c'; c.lineWidth = H * 0.055;
+    c.beginPath(); c.moveTo(x - H * .04, y - H * .42); c.lineTo(x - H * .06, y - H * .01);
+    c.moveTo(x + H * .04, y - H * .42); c.lineTo(x + H * .07, y - H * .01); c.stroke();
+    // shoes
+    c.fillStyle = '#2f4566';
+    c.beginPath(); c.ellipse(x - H * .065, y, H * .035, H * .014, 0, 0, Math.PI * 2); c.ellipse(x + H * .075, y, H * .035, H * .014, 0, 0, Math.PI * 2); c.fill();
+    // tailcoat with soft porcelain shading
+    const g = c.createLinearGradient(x - H * .13, 0, x + H * .13, 0);
+    g.addColorStop(0, '#4b6c9b'); g.addColorStop(.45, '#7d9cc6'); g.addColorStop(1, '#46658f');
+    c.fillStyle = g;
+    c.beginPath();
+    c.moveTo(x - H * .13, y - H * .77); c.quadraticCurveTo(x, y - H * .81, x + H * .13, y - H * .77);
+    c.lineTo(x + H * .09, y - H * .46); c.lineTo(x + H * .11, y - H * .27);
+    c.lineTo(x + H * .02, y - H * .42); c.lineTo(x - H * .02, y - H * .42);
+    c.lineTo(x - H * .11, y - H * .27); c.lineTo(x - H * .09, y - H * .46); c.closePath(); c.fill();
+    // shirt front + gold lapel trim + buttons
+    c.fillStyle = '#fffaf6';
+    c.beginPath(); c.moveTo(x - H * .04, y - H * .785); c.lineTo(x + H * .04, y - H * .785); c.lineTo(x, y - H * .6); c.closePath(); c.fill();
+    c.strokeStyle = GOLD(c, y - H * .8, y - H * .4); c.lineWidth = Math.max(1, H * .012);
+    c.beginPath(); c.moveTo(x - H * .045, y - H * .785); c.lineTo(x, y - H * .6); c.lineTo(x + H * .045, y - H * .785);
+    c.moveTo(x - H * .09, y - H * .46); c.lineTo(x + H * .09, y - H * .46); c.stroke();
+    c.fillStyle = '#e2b95a';
+    for (const k of [.66, .56]) { c.beginPath(); c.arc(x + H * .025, y - H * k, Math.max(.8, H * .009), 0, Math.PI * 2); c.fill(); }
+    // head: porcelain skin + hair
+    c.fillStyle = '#f6e4da'; c.beginPath(); c.arc(x, y - H * .865, H * .072, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#b48a64'; c.beginPath(); c.arc(x, y - H * .875, H * .074, Math.PI * 1.02, Math.PI * 1.98); c.fill();
+    c.fillStyle = 'rgba(255,170,190,.55)'; c.beginPath(); c.arc(x + H * .03, y - H * .85, H * .013, 0, Math.PI * 2); c.fill();
+    c.restore();
+    drawCrown(c, x, y - H * .935, H * .12, H * .085, false);
+  }
+  // small, delicate crown (king) or tiara (queen) with pearls
+  function drawCrown(c, x, yb, w, h, tiara) {
+    c.save();
+    c.fillStyle = GOLD(c, yb - h, yb); c.strokeStyle = '#a87b2c'; c.lineWidth = Math.max(0.6, w * 0.04); c.lineJoin = 'round';
+    c.beginPath();
+    if (!tiara) {
+      c.moveTo(x - w / 2, yb); c.lineTo(x - w / 2, yb - h * .55); c.lineTo(x - w / 4, yb - h * .25);
+      c.lineTo(x, yb - h); c.lineTo(x + w / 4, yb - h * .25); c.lineTo(x + w / 2, yb - h * .55); c.lineTo(x + w / 2, yb);
+    } else {
+      c.moveTo(x - w / 2, yb);
+      c.quadraticCurveTo(x - w * .3, yb - h * .55, x - w * .12, yb - h * .5);
+      c.lineTo(x, yb - h); c.lineTo(x + w * .12, yb - h * .5);
+      c.quadraticCurveTo(x + w * .3, yb - h * .55, x + w / 2, yb);
+    }
+    c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#ffffff'; c.strokeStyle = '#f2c2d2'; c.lineWidth = Math.max(0.5, w * 0.03);
+    const pts = tiara ? [[x, yb - h]] : [[x - w / 2, yb - h * .55], [x, yb - h], [x + w / 2, yb - h * .55]];
+    for (const [px, py] of pts) { c.beginPath(); c.arc(px, py, Math.max(1, w * .08), 0, Math.PI * 2); c.fill(); c.stroke(); }
+    c.fillStyle = '#f28fb2';
+    c.beginPath(); c.arc(x, yb - h * (tiara ? .3 : .2), Math.max(0.8, w * .055), 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  // porcelain lady: blush ball gown with tulle layers and a gold hem
+  function drawLady(c, x, y, H, flare, swing) {
+    c.save();
+    const hw = H * (0.25 + 0.1 * flare), hx = x + swing * H * 0.08;
+    const layers = [['#f6c3d3', 1.07, .03], ['#fbd9e4', .97, .01], ['#fff0f5', .84, -.01]];
+    layers.forEach(([col, k, off], li) => {
+      c.fillStyle = col;
+      c.beginPath();
+      c.moveTo(x - H * .05, y - H * .52);
+      c.quadraticCurveTo(hx - hw * k * .8, y - H * .25, hx - hw * k, y - H * (.03 + off) * k);
+      const N = 7, step = 2 * hw * k / N;
+      for (let i = 0; i < N; i++) {
+        const sx = hx - hw * k + step * i;
+        c.quadraticCurveTo(sx + step / 2, y + H * (.03 - off), sx + step, y - H * (.03 + off) * k);
+      }
+      c.quadraticCurveTo(hx + hw * k * .8, y - H * .25, x + H * .05, y - H * .52);
+      c.closePath(); c.fill();
+      if (li === 0) {           // gold hem on the outer layer
+        c.strokeStyle = GOLD(c, y - H * .1, y); c.lineWidth = Math.max(1, H * .01);
+        c.beginPath(); c.moveTo(hx - hw * k, y - H * (.03 + off) * k);
+        for (let i = 0; i < N; i++) { const sx = hx - hw * k + step * i; c.quadraticCurveTo(sx + step / 2, y + H * (.03 - off), sx + step, y - H * (.03 + off) * k); }
+        c.stroke();
+      }
+    });
+    // soft folds
+    c.strokeStyle = 'rgba(220,140,170,.35)'; c.lineWidth = Math.max(.7, H * .006);
+    for (const f of [-.55, -.2, .2, .55]) { c.beginPath(); c.moveTo(x + f * H * .05, y - H * .48); c.quadraticCurveTo(hx + f * hw * .6, y - H * .25, hx + f * hw * .9, y - H * .06); c.stroke(); }
+    // bodice + gold waist
+    const b = c.createLinearGradient(x - H * .07, 0, x + H * .07, 0);
+    b.addColorStop(0, '#ec9fba'); b.addColorStop(.5, '#f7c6d6'); b.addColorStop(1, '#e896b3');
+    c.fillStyle = b;
+    c.beginPath();
+    c.moveTo(x - H * .07, y - H * .755); c.quadraticCurveTo(x, y - H * .73, x + H * .07, y - H * .755);
+    c.lineTo(x + H * .045, y - H * .52); c.lineTo(x - H * .045, y - H * .52); c.closePath(); c.fill();
+    c.strokeStyle = GOLD(c, y - H * .55, y - H * .5); c.lineWidth = Math.max(1, H * .014);
+    c.beginPath(); c.moveTo(x - H * .05, y - H * .53); c.lineTo(x + H * .05, y - H * .53); c.stroke();
+    // neck, head, hair bun
+    c.fillStyle = '#f6e4da';
+    c.fillRect(x - H * .015, y - H * .79, H * .03, H * .04);
+    c.beginPath(); c.arc(x, y - H * .835, H * .066, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#c9a07a';
+    c.beginPath(); c.arc(x, y - H * .845, H * .068, Math.PI * 1.05, Math.PI * 1.95); c.fill();
+    c.beginPath(); c.arc(x - H * .055, y - H * .885, H * .034, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,160,185,.55)'; c.beginPath(); c.arc(x + H * .028, y - H * .82, H * .012, 0, Math.PI * 2); c.fill();
+    c.restore();
+    drawCrown(c, x + H * .005, y - H * .89, H * .11, H * .07, true);
+  }
+  // gold rococo C-scroll
+  function scroll(c, x, y, r, dir, rot) {
+    c.save(); c.translate(x, y); c.rotate(rot || 0); c.scale(dir, 1);
+    c.beginPath();
+    for (let i = 0; i <= 26; i++) {
+      const t = i / 26, a = Math.PI * .2 + t * Math.PI * 2.3, rr = r * (1 - .72 * t);
+      const px = rr * Math.cos(a), py = rr * Math.sin(a);
+      i ? c.lineTo(px, py) : c.moveTo(px, py);
+    }
+    c.stroke();
+    c.beginPath(); c.moveTo(r * Math.cos(Math.PI * .2), r * Math.sin(Math.PI * .2));
+    c.quadraticCurveTo(r * 1.6, r * 1.3, r * 2.4, r * .4); c.stroke();
+    c.beginPath(); c.arc(r * 2.4, r * .4, Math.max(.8, r * .14), 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  function rose(c, x, y, r, col) {
+    c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(160,70,100,.45)'; c.lineWidth = Math.max(.6, r * .18);
+    c.beginPath(); for (let i = 0; i <= 14; i++) { const a = i * .9, rr = r * .75 * (1 - i / 16); const px = x + rr * Math.cos(a), py = y + rr * Math.sin(a); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+  }
+  function leaf(c, x, y, r, a) {
+    c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#a9bf9c';
+    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(r * .6, -r * .5, r * 1.4, 0); c.quadraticCurveTo(r * .6, r * .5, 0, 0); c.fill(); c.restore();
+  }
+  const GLITTER = Array.from({ length: 46 }, (_, i) => ({ u: Math.random() * 2 - 1, v: Math.random(), sp: .02 + Math.random() * .05, ph: Math.random() * 6.28, s: .5 + Math.random(), gold: i % 3 === 0 }));
+
+  function drawIntro(dt) {
+    introT += dt;
+    // zoom progress when entering the globe
+    let zp = 0;
+    if (zoomT >= 0) {
+      zoomT += dt;
+      zp = clamp01(zoomT / ZOOM_DUR);
+      if (zoomT > ZOOM_DUR * FADE_AT && !intro.classList.contains('gone')) intro.classList.add('gone');
+      if (zoomT > ZOOM_DUR * FADE_AT + FADE) { finishIntro(); return; }
+    }
+    const ze = zp * zp;                                 // slow start, fast dive
+    introSnow.step(dt * (1 + 6 * ze));
+    const c = introSnow.ctx, w = introSnow.w, h = introSnow.h;
+    c.setTransform(introSnow.dpr, 0, 0, introSnow.dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    const spot = intro.querySelector('.globe-spot').getBoundingClientRect();
+    const ir = introCv.getBoundingClientRect();
+    const R = spot.width / 2 * 0.95;
+    const cx = spot.left - ir.left + spot.width / 2, cy = spot.top - ir.top + spot.width / 2;
+    if (zp > 0) {
+      // dive towards the snowy sky above the couple and bring it to the middle of the screen
+      const k = 1 + 22 * ze, tx = cx, ty = cy - R * .7;
+      const sx = lerp(tx, w / 2, Math.min(1, zp * 1.4)), sy = lerp(ty, h / 2, Math.min(1, zp * 1.4));
+      const d = introSnow.dpr;
+      c.setTransform(d * k, 0, 0, d * k, d * (sx - tx * k), d * (sy - ty * k));
+    }
+    // ----- glass globe -----
+    const back = c.createRadialGradient(cx, cy, R * .2, cx, cy, R);
+    back.addColorStop(0, 'rgba(255,255,255,0.55)'); back.addColorStop(.75, 'rgba(248,240,246,0.55)'); back.addColorStop(1, 'rgba(215,228,242,0.75)');
+    c.fillStyle = back; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fill();
+    c.save(); c.beginPath(); c.arc(cx, cy, R * .995, 0, Math.PI * 2); c.clip();
+    // snowy floor inside
+    const gy = cy + R * .5;
+    const sn = c.createLinearGradient(0, gy - R * .1, 0, cy + R);
+    sn.addColorStop(0, '#ffffff'); sn.addColorStop(1, '#eef3fa');
+    c.fillStyle = sn;
+    c.beginPath(); c.ellipse(cx, gy + R * .36, R * 1.15, R * .44, 0, 0, Math.PI * 2); c.fill();
+    // frosted trees
+    for (const [dx, sc] of [[-0.6, 0.85], [-0.46, 0.55], [0.56, 0.95], [0.7, 0.6]]) {
+      const tx = cx + dx * R, ty = gy + R * .02 + (1 - sc) * R * .05, th = R * .28 * sc;
+      c.fillStyle = 'rgba(255,255,255,0.95)'; c.strokeStyle = 'rgba(140,190,225,0.7)'; c.lineWidth = 1;
+      c.beginPath();
+      for (let k = 0; k < 3; k++) { const yy = ty - th * (k * .28), ww = th * (.42 - k * .1); c.moveTo(tx - ww, yy); c.lineTo(tx, yy - th * .45); c.lineTo(tx + ww, yy); }
+      c.fill(); c.stroke();
+    }
+    // porcelain plinth for the dancers
+    const pW = R * .42, pH = R * .05, pY = gy + R * .02;
+    c.fillStyle = '#f3e3e2';
+    c.fillRect(cx - pW, pY, pW * 2, pH);
+    c.beginPath(); c.ellipse(cx, pY + pH, pW, pW * .16, 0, 0, Math.PI); c.fill();
+    c.fillStyle = '#fdf6f3'; c.beginPath(); c.ellipse(cx, pY, pW, pW * .16, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = GOLD(c, pY - pW * .16, pY + pH); c.lineWidth = Math.max(1, R * .012);
+    c.beginPath(); c.ellipse(cx, pY, pW, pW * .16, 0, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.ellipse(cx, pY + pH, pW, pW * .16, 0, 0, Math.PI); c.stroke();
+    // the couple: one full turn per bar, accented step on "one"
+    const bar = 1.9;
+    const M = dancedMeasures(introT / bar);
+    const th = 2 * Math.PI * M;
+    const beat = Math.min(2, Math.floor((introT / bar % 1) * 3));
+    introBeats.forEach((el, i) => el.classList.toggle('on', i === beat));
+    const rise = 0.5 - 0.5 * Math.cos(2 * Math.PI * (introT / bar % 1));
+    const H = R * .74, D = H * .19, ccx = cx, fy = pY + pW * .02;
+    const flare = 0.5 + 0.5 * Math.sin(th * 2);
+    const people = [
+      { who: 'g', x: ccx + D * Math.cos(th), z: Math.sin(th) },
+      { who: 'l', x: ccx - D * Math.cos(th), z: -Math.sin(th) },
+    ].sort((p1, p2) => p1.z - p2.z);
+    c.fillStyle = 'rgba(170,110,130,0.16)';
+    c.beginPath(); c.ellipse(ccx, fy, H * .36, H * .05, 0, 0, Math.PI * 2); c.fill();
+    const lift = -rise * H * 0.035;
+    for (const p of people) {
+      const sc = 1 + 0.07 * p.z, yy = fy + p.z * H * 0.025 + lift;
+      if (p.who === 'g') drawGent(c, p.x, yy, H * sc);
+      else drawLady(c, p.x, yy, H * .96 * sc, flare, -Math.sin(th));
+    }
+    // floating glitter inside the water
+    for (const gl of GLITTER) {
+      const yy = cy - R + ((gl.v + introT * gl.sp) % 1) * R * 1.6, xx = cx + gl.u * R * .85 + Math.sin(introT + gl.ph) * R * .03;
+      const tw = .4 + .6 * Math.abs(Math.sin(introT * 2 + gl.ph)), r = gl.s * Math.max(1, R * .008);
+      c.fillStyle = gl.gold ? `rgba(226,185,90,${tw})` : `rgba(255,255,255,${tw})`;
+      c.beginPath(); c.moveTo(xx, yy - r * 2); c.lineTo(xx + r * .5, yy); c.lineTo(xx, yy + r * 2); c.lineTo(xx - r * .5, yy); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(xx - r * 2, yy); c.lineTo(xx, yy + r * .5); c.lineTo(xx + r * 2, yy); c.lineTo(xx, yy - r * .5); c.closePath(); c.fill();
+    }
+    c.restore();
+    // glass reflections
+    const rim = c.createRadialGradient(cx, cy, R * .86, cx, cy, R);
+    rim.addColorStop(0, 'rgba(255,255,255,0)'); rim.addColorStop(.8, 'rgba(255,255,255,0.25)'); rim.addColorStop(1, 'rgba(190,215,240,0.6)');
+    c.fillStyle = rim; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fill();
+    c.lineCap = 'round';
+    c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = R * .055;
+    c.beginPath(); c.arc(cx, cy, R * .86, Math.PI * 1.08, Math.PI * 1.38); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.95)'; c.lineWidth = Math.max(1.5, R * .015);
+    c.beginPath(); c.arc(cx, cy, R * .9, Math.PI * 1.12, Math.PI * 1.3); c.stroke();
+    // window reflection, top right
+    c.save(); c.translate(cx + R * .48, cy - R * .5); c.rotate(.5);
+    c.fillStyle = 'rgba(255,255,255,0.38)';
+    c.beginPath(); c.roundRect ? c.roundRect(-R * .09, -R * .13, R * .18, R * .26, R * .05) : c.rect(-R * .09, -R * .13, R * .18, R * .26); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = Math.max(1, R * .008);
+    c.beginPath(); c.moveTo(0, -R * .12); c.lineTo(0, R * .12); c.moveTo(-R * .08, 0); c.lineTo(R * .08, 0); c.stroke();
+    c.restore();
+    c.strokeStyle = 'rgba(255,190,210,0.35)'; c.lineWidth = R * .02;
+    c.beginPath(); c.arc(cx, cy, R * .9, Math.PI * .12, Math.PI * .35); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.8)'; c.lineWidth = 1;
+    c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+
+    // ----- porcelain music-box base -----
+    const yC = cy + R * .8, wC = R * .66, eC = R * .085;          // gold collar holding the globe
+    const yT = yC + R * .1, wT = R * .7, yB = yT + R * .5, wB = R * .9, eB = R * .11;
+    // body (draped porcelain)
+    const body = c.createLinearGradient(cx - wB, 0, cx + wB, 0);
+    body.addColorStop(0, '#e7bfc8'); body.addColorStop(.3, '#f8dfe4'); body.addColorStop(.5, '#fdf0f2'); body.addColorStop(.72, '#f6d9df'); body.addColorStop(1, '#dfb1bc');
+    c.fillStyle = body;
+    c.beginPath();
+    c.moveTo(cx - wT, yT);
+    c.bezierCurveTo(cx - wT * 1.02, yT + (yB - yT) * .45, cx - wB * 1.03, yB - (yB - yT) * .3, cx - wB, yB);
+    c.ellipse(cx, yB, wB, eB, 0, Math.PI, 0, true);
+    c.bezierCurveTo(cx + wB * 1.03, yB - (yB - yT) * .3, cx + wT * 1.02, yT + (yB - yT) * .45, cx + wT, yT);
+    c.ellipse(cx, yT, wT, eC, 0, 0, Math.PI, false);
+    c.closePath(); c.fill();
+    // fabric folds
+    c.strokeStyle = 'rgba(205,140,160,.28)'; c.lineWidth = Math.max(1, R * .01);
+    for (let i = -6; i <= 6; i++) {
+      const u = i / 6.5, x1 = cx + u * wT * .98, x2 = cx + u * wB * .98;
+      c.beginPath(); c.moveTo(x1, yT + eC * Math.sqrt(1 - u * u)); c.quadraticCurveTo((x1 + x2) / 2 + u * R * .03, (yT + yB) / 2, x2, yB + eB * Math.sqrt(1 - u * u) * .9); c.stroke();
+    }
+    // garlands of roses on both sides
+    for (const sgn of [-1, 1]) {
+      const pts = [];
+      for (let i = 0; i <= 10; i++) {
+        const t = i / 10, xx = cx + sgn * lerp(wT * .22, wT * .98, t), yy = yT + (yB - yT) * (.32 + .22 * Math.sin(Math.PI * t)) + eC * .6;
+        pts.push([xx, yy]);
+      }
+      c.strokeStyle = 'rgba(169,191,156,.9)'; c.lineWidth = Math.max(1, R * .008);
+      c.beginPath(); pts.forEach(([px, py], i) => i ? c.lineTo(px, py) : c.moveTo(px, py)); c.stroke();
+      pts.forEach(([px, py], i) => {
+        if (i % 2) leaf(c, px, py, R * .03, sgn * (i % 4 === 1 ? -.6 : .7) + (sgn < 0 ? Math.PI : 0));
+        else if (i > 0) rose(c, px, py, R * (i % 4 === 0 ? .028 : .022), i % 4 === 0 ? '#f2b8c9' : '#fbe0e8');
+      });
+    }
+    // satin bow in front
+    const bx = cx, by = yT + (yB - yT) * .3, bs = R * .16;
+    c.fillStyle = '#f3c2cf'; c.strokeStyle = '#d98ea6'; c.lineWidth = Math.max(1, R * .008);
+    for (const sgn of [-1, 1]) {
+      // tails
+      c.beginPath(); c.moveTo(bx, by);
+      c.quadraticCurveTo(bx + sgn * bs * .35, by + bs * 1.1, bx + sgn * bs * .9, by + bs * 1.75);
+      c.lineTo(bx + sgn * bs * .62, by + bs * 1.6); c.lineTo(bx + sgn * bs * .55, by + bs * 1.85);
+      c.quadraticCurveTo(bx + sgn * bs * .05, by + bs * 1, bx, by); c.fill(); c.stroke();
+      // loops
+      c.beginPath(); c.moveTo(bx, by);
+      c.bezierCurveTo(bx + sgn * bs * .5, by - bs * .85, bx + sgn * bs * 1.35, by - bs * .55, bx + sgn * bs * 1.05, by + bs * .05);
+      c.bezierCurveTo(bx + sgn * bs * .8, by + bs * .4, bx + sgn * bs * .3, by + bs * .25, bx, by);
+      c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,.7)';
+      c.beginPath(); c.moveTo(bx + sgn * bs * .25, by - bs * .2); c.quadraticCurveTo(bx + sgn * bs * .6, by - bs * .55, bx + sgn * bs * .95, by - bs * .3); c.stroke();
+      c.strokeStyle = '#d98ea6';
+    }
+    c.beginPath(); c.ellipse(bx, by, bs * .17, bs * .2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    // gold collar (on top of the body, holding the glass)
+    c.fillStyle = GOLD(c, yC - eC, yT + eC);
+    c.beginPath(); c.ellipse(cx, yC, wC, eC, 0, Math.PI, 0); c.lineTo(cx + wT, yT); c.ellipse(cx, yT, wT, eC, 0, 0, Math.PI); c.closePath(); c.fill();
+    c.fillStyle = '#fbeab2'; c.beginPath(); c.ellipse(cx, yC, wC, eC, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(cx, yC, wC * .95, eC * .55, 0, 0, Math.PI * 2); c.fill();
+    // bead row on the collar
+    c.fillStyle = '#fff6dc';
+    for (let i = 1; i < 22; i++) { const u = -1 + 2 * i / 22; c.beginPath(); c.arc(cx + u * wT * .97, yT + eC * Math.sqrt(1 - u * u) - R * .045, Math.max(.8, R * .009), 0, Math.PI * 2); c.fill(); }
+    // rococo scrolls along the bottom
+    c.strokeStyle = GOLD(c, yB - R * .1, yB + eB); c.fillStyle = '#d6aa4c'; c.lineWidth = Math.max(1.2, R * .016); c.lineCap = 'round';
+    for (let i = -3; i <= 3; i++) {
+      const u = i / 3.6, px = cx + u * wB * .95, py = yB + eB * Math.sqrt(1 - u * u) - R * .075;
+      const r = R * .045 * (0.75 + .25 * Math.sqrt(1 - u * u));
+      scroll(c, px - r * .2, py, r, -1, 0); scroll(c, px + r * .2, py, r, 1, 0);
+    }
+    // corner scrolls near the top
+    for (const sgn of [-1, 1]) scroll(c, cx + sgn * wT * .9, yT + R * .08, R * .05, sgn, sgn * .3);
+    // gold foot
+    c.fillStyle = GOLD(c, yB, yB + R * .07);
+    c.beginPath(); c.ellipse(cx, yB, wB * 1.02, eB, 0, 0, Math.PI); c.lineTo(cx - wB * 1.02, yB + R * .05);
+    c.ellipse(cx, yB + R * .05, wB * 1.02, eB, 0, Math.PI, 0, true); c.closePath(); c.fill();
+    c.strokeStyle = '#fbeab2'; c.lineWidth = Math.max(1, R * .008);
+    c.beginPath(); c.ellipse(cx, yB, wB * 1.02, eB, 0, 0, Math.PI); c.stroke();
+    // falling snow over everything
+    introSnow.draw(false);
+  }
+  function closeIntro() {
+    if (!introOn || zoomT >= 0) return;
+    zoomT = 0;
+    intro.classList.add('zooming');
+    state.t = 0; state.t2 = 0;
+    [...formations, ...wedgeForms].forEach(f => f.clearTrails());
+    renderAll();
+  }
+  function finishIntro() {
+    introOn = false;
+    intro.style.display = 'none';
+    prev = performance.now();
+  }
+  document.getElementById('introGo').addEventListener('click', closeIntro);
+  window.addEventListener('keydown', e => { if (introOn && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); closeIntro(); } }, true);
+  document.getElementById('introGo').focus();
+
+  // ================= Loop =================
+  let prev = performance.now();
+  function frame(now) {
+    const dt = Math.max(0, Math.min(0.1, (now - prev) / 1000));
+    prev = now;
+    snowBg.step(dt); snowBg.draw();
+    if (introOn) { drawIntro(dt); requestAnimationFrame(frame); return; }
+    if (state.playing) {
+      const d = dt * state.speed * CFG.measuresPerMinute / 60;
+      if (state.view === 'main') state.t += d; else state.t2 += d;
+      if (state.trails) activeForms().forEach(f => f.sampleTrails(curT()));
+    }
+    renderAll();
+    requestAnimationFrame(frame);
+  }
+  show();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
